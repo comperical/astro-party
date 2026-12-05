@@ -1,0 +1,760 @@
+{
+  "source": "frame-r-003712-3-0187.fits.bz2",
+  "date": "2003-03-10",
+  "stamp_size": 41,
+  "folds": 5,
+  "models": {
+    "gaussian": "Circular Gaussian",
+    "elliptical": "Elliptical Gaussian",
+    "moffat": "Elliptical Moffat",
+    "halo": "Gaussian core + Moffat halo",
+    "asymmetric": "Elliptical core + offset halo",
+    "triple": "Core, shoulder, and halo",
+    "sdss": "SDSS pipeline profile",
+    "empirical": "Profile learned from nine stars"
+  },
+  "psfield": "psField-003712-3-0187.fit",
+  "gain_electrons_per_count": 4.71999979019165,
+  "stars": [
+    {
+      "source_id": "1609302431674141184",
+      "gaia_ra": 210.7829589676365,
+      "gaia_dec": 54.45969580049742,
+      "pmra": -3.7044862440254014,
+      "pmdec": 2.8052423024516786,
+      "parallax_snr": 29.395664,
+      "gaia_g": 15.426294,
+      "catalog_x": 1655.1791422864926,
+      "catalog_y": 359.2101663976082,
+      "x": 1655,
+      "y": 359,
+      "match_offset_px": 0.2761555241044495,
+      "peak": 55.718732284926055,
+      "sky_noise": 0.02921216368510044,
+      "number": 1,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.23318322441593517,
+          "flux_error": -0.07439324518664213,
+          "wing_rmse": 0.3790208251337955,
+          "noise_floor": 0.006892779346499462
+        },
+        "elliptical": {
+          "heldout_error": 0.2179000762936225,
+          "flux_error": -0.0792965325565072,
+          "wing_rmse": 0.3882888796774039,
+          "noise_floor": 0.0068774429774636865
+        },
+        "moffat": {
+          "heldout_error": 0.07054794129411483,
+          "flux_error": 0.017003690899459963,
+          "wing_rmse": 0.09174662238524606,
+          "noise_floor": 0.007172641810154497
+        },
+        "halo": {
+          "heldout_error": 0.08520129720174735,
+          "flux_error": 0.018940811598257595,
+          "wing_rmse": 0.08488966635957325,
+          "noise_floor": 0.007178454847540411
+        },
+        "asymmetric": {
+          "heldout_error": 0.04234601058125896,
+          "flux_error": 0.000738934774781708,
+          "wing_rmse": 0.07605980407391431,
+          "noise_floor": 0.00712364024353095
+        },
+        "triple": {
+          "heldout_error": 0.031940181935948435,
+          "flux_error": 0.003389432961947728,
+          "wing_rmse": 0.06815595702144456,
+          "noise_floor": 0.00713164837232484
+        },
+        "sdss": {
+          "heldout_error": 0.043149168805432674,
+          "flux_error": 0.0010007763769117092,
+          "wing_rmse": 0.21030949700219728,
+          "noise_floor": 0.007124432093437353
+        },
+        "empirical": {
+          "heldout_error": 0.019551976446347718,
+          "flux_error": -0.002716797786157445,
+          "wing_rmse": 0.07498790896960911,
+          "noise_floor": 0.007113186354706552
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.018067101655470152,
+        "flux_error": -0.005150637807283636,
+        "wing_rmse": 0.07572566984809084,
+        "noise_floor": 0.0071058142622927156
+      }
+    },
+    {
+      "source_id": "1609274703365302528",
+      "gaia_ra": 210.82661055707362,
+      "gaia_dec": 54.347951725096465,
+      "pmra": -12.14525611646663,
+      "pmdec": -0.25469925378605757,
+      "parallax_snr": 32.474506,
+      "gaia_g": 15.759476,
+      "catalog_x": 795.3191991087696,
+      "catalog_y": 947.2654052285127,
+      "x": 795,
+      "y": 947,
+      "match_offset_px": 0.4151240854987331,
+      "peak": 40.1247746959318,
+      "sky_noise": 0.08651980061668059,
+      "number": 2,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.19071543028617166,
+          "flux_error": -0.13119847413716026,
+          "wing_rmse": 0.30904045971734156,
+          "noise_floor": 0.013191757312191625
+        },
+        "elliptical": {
+          "heldout_error": 0.18594229470360038,
+          "flux_error": -0.11200154965128954,
+          "wing_rmse": 0.30925392683660147,
+          "noise_floor": 0.013234557466830447
+        },
+        "moffat": {
+          "heldout_error": 0.06365860944290393,
+          "flux_error": -0.0025965106345668364,
+          "wing_rmse": 0.11969655324593326,
+          "noise_floor": 0.01347588607395448
+        },
+        "halo": {
+          "heldout_error": 0.07039668414021943,
+          "flux_error": -0.003365198528940728,
+          "wing_rmse": 0.1185379730009276,
+          "noise_floor": 0.013474205595631263
+        },
+        "asymmetric": {
+          "heldout_error": 0.04071774958803938,
+          "flux_error": 0.005371025453479519,
+          "wing_rmse": 0.09209210843994835,
+          "noise_floor": 0.013493294461204624
+        },
+        "triple": {
+          "heldout_error": 0.040891599846092405,
+          "flux_error": 0.004700333187808982,
+          "wing_rmse": 0.08422014770132569,
+          "noise_floor": 0.013491829932989998
+        },
+        "sdss": {
+          "heldout_error": 0.03426650260285818,
+          "flux_error": -0.014195069991214731,
+          "wing_rmse": 0.11231766621765063,
+          "noise_floor": 0.013450507564642302
+        },
+        "empirical": {
+          "heldout_error": 0.020063981931315696,
+          "flux_error": -0.005420720183396123,
+          "wing_rmse": 0.10024570270537957,
+          "noise_floor": 0.01346971156657194
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.018158141512693383,
+        "flux_error": -0.005435317086272284,
+        "wing_rmse": 0.09957908736933424,
+        "noise_floor": 0.013469679668782876
+      }
+    },
+    {
+      "source_id": "1609298617743212800",
+      "gaia_ra": 210.95558436961537,
+      "gaia_dec": 54.42004358629331,
+      "pmra": 10.385168365388376,
+      "pmdec": -41.38256284242227,
+      "parallax_snr": 252.42339,
+      "gaia_g": 16.150475,
+      "catalog_x": 1657.068003251306,
+      "catalog_y": 1339.5791814230768,
+      "x": 1657,
+      "y": 1340,
+      "match_offset_px": 0.42627774616074454,
+      "peak": 16.850254292750275,
+      "sky_noise": 0.027210404159665542,
+      "number": 3,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.17213298899346002,
+          "flux_error": -0.10998249283942976,
+          "wing_rmse": 0.12097968186636311,
+          "noise_floor": 0.013995935069050593
+        },
+        "elliptical": {
+          "heldout_error": 0.17343862858154882,
+          "flux_error": -0.11052501213263095,
+          "wing_rmse": 0.12150324366260487,
+          "noise_floor": 0.013993257717882058
+        },
+        "moffat": {
+          "heldout_error": 0.06420832475984191,
+          "flux_error": 0.010431938537118723,
+          "wing_rmse": 0.03495369528965003,
+          "noise_floor": 0.014577876393238095
+        },
+        "halo": {
+          "heldout_error": 0.062239320677497365,
+          "flux_error": 0.0052995498887421005,
+          "wing_rmse": 0.034755021001460586,
+          "noise_floor": 0.014553547208034586
+        },
+        "asymmetric": {
+          "heldout_error": 0.05004343602135533,
+          "flux_error": 0.008256808589546256,
+          "wing_rmse": 0.03500025873213259,
+          "noise_floor": 0.014567567767823463
+        },
+        "triple": {
+          "heldout_error": 0.03988817268517893,
+          "flux_error": 0.005522195999959349,
+          "wing_rmse": 0.03408567184348481,
+          "noise_floor": 0.014554601562943494
+        },
+        "sdss": {
+          "heldout_error": 0.04368617697734677,
+          "flux_error": -0.0012251854661962595,
+          "wing_rmse": 0.035401487066525565,
+          "noise_floor": 0.01452255703206639
+        },
+        "empirical": {
+          "heldout_error": 0.0269109846898022,
+          "flux_error": 0.00022889651403620555,
+          "wing_rmse": 0.03621768908256722,
+          "noise_floor": 0.014529466172389099
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.022533393713273862,
+        "flux_error": -0.0006621135835022255,
+        "wing_rmse": 0.03612389852645161,
+        "noise_floor": 0.014525231031654456
+      }
+    },
+    {
+      "source_id": "1609278311137804288",
+      "gaia_ra": 210.67780043969472,
+      "gaia_dec": 54.375308944691106,
+      "pmra": -12.562235407591633,
+      "pmdec": -8.960151815178747,
+      "parallax_snr": 22.592207,
+      "gaia_g": 16.158949,
+      "catalog_x": 738.0892621638349,
+      "catalog_y": 122.57570492285606,
+      "x": 738,
+      "y": 122,
+      "match_offset_px": 0.582583806926682,
+      "peak": 26.178934811726467,
+      "sky_noise": 0.02926539642032901,
+      "number": 4,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.21170610369582568,
+          "flux_error": -0.11218327947891596,
+          "wing_rmse": 0.18953689431290444,
+          "noise_floor": 0.010445705021736069
+        },
+        "elliptical": {
+          "heldout_error": 0.2064275356686173,
+          "flux_error": -0.10082551772289676,
+          "wing_rmse": 0.19858808306448616,
+          "noise_floor": 0.010493433006107037
+        },
+        "moffat": {
+          "heldout_error": 0.07716402136731809,
+          "flux_error": -0.01237384937395051,
+          "wing_rmse": 0.058750937639273304,
+          "noise_floor": 0.010857972092078477
+        },
+        "halo": {
+          "heldout_error": 0.07277756060575073,
+          "flux_error": -0.00947776245582043,
+          "wing_rmse": 0.056945871963211374,
+          "noise_floor": 0.01086970058506245
+        },
+        "asymmetric": {
+          "heldout_error": 0.03692206861597633,
+          "flux_error": -0.0010979442417594389,
+          "wing_rmse": 0.046193507889316025,
+          "noise_floor": 0.010903570083699576
+        },
+        "triple": {
+          "heldout_error": 0.029838265858382285,
+          "flux_error": -0.0005141437207923585,
+          "wing_rmse": 0.042432202777646734,
+          "noise_floor": 0.010905925193380635
+        },
+        "sdss": {
+          "heldout_error": 0.034888643538664915,
+          "flux_error": -0.008877619309472066,
+          "wing_rmse": 0.06370523999579847,
+          "noise_floor": 0.010872132604703488
+        },
+        "empirical": {
+          "heldout_error": 0.012505752646763622,
+          "flux_error": -0.00020912375748558107,
+          "wing_rmse": 0.0369994194473648,
+          "noise_floor": 0.010907155899421778
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.01252744996973838,
+        "flux_error": -0.0007808770382992576,
+        "wing_rmse": 0.03679763571478044,
+        "noise_floor": 0.010904849412665023
+      }
+    },
+    {
+      "source_id": "1609272401262826624",
+      "gaia_ra": 210.81585164835832,
+      "gaia_dec": 54.26243501701867,
+      "pmra": -11.13346271525457,
+      "pmdec": 2.256342519454181,
+      "parallax_snr": 15.806027,
+      "gaia_g": 16.318386,
+      "catalog_x": 51.23212479780557,
+      "catalog_y": 1179.783166450218,
+      "x": 52,
+      "y": 1180,
+      "match_offset_px": 0.7979029480182416,
+      "peak": 24.30937343167156,
+      "sky_noise": 0.03168748000990072,
+      "number": 5,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.18121995318783526,
+          "flux_error": -0.11741643093279527,
+          "wing_rmse": 0.16975706257334064,
+          "noise_floor": 0.01162948875903048
+        },
+        "elliptical": {
+          "heldout_error": 0.16008244501502966,
+          "flux_error": -0.11226404755681213,
+          "wing_rmse": 0.1733703455403823,
+          "noise_floor": 0.01165149450520923
+        },
+        "moffat": {
+          "heldout_error": 0.06998250750984975,
+          "flux_error": -0.0010062569833177047,
+          "wing_rmse": 0.04143530736498965,
+          "noise_floor": 0.01211659749016909
+        },
+        "halo": {
+          "heldout_error": 0.06789263874744346,
+          "flux_error": -0.008206514251645683,
+          "wing_rmse": 0.04471718350610983,
+          "noise_floor": 0.012087037870814664
+        },
+        "asymmetric": {
+          "heldout_error": 0.03688245001823263,
+          "flux_error": 0.0007447125204137143,
+          "wing_rmse": 0.037627402350256495,
+          "noise_floor": 0.012123783774199965
+        },
+        "triple": {
+          "heldout_error": 0.027984992604561564,
+          "flux_error": -0.0008899200041894892,
+          "wing_rmse": 0.03636483767323818,
+          "noise_floor": 0.012117081038457392
+        },
+        "sdss": {
+          "heldout_error": 0.03675975256180769,
+          "flux_error": 0.0088280591938284,
+          "wing_rmse": 0.038760152015807715,
+          "noise_floor": 0.0121568621137479
+        },
+        "empirical": {
+          "heldout_error": 0.02280265273563378,
+          "flux_error": -0.0018031178693220622,
+          "wing_rmse": 0.039215190345406825,
+          "noise_floor": 0.012113344502053413
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.025480450734839385,
+        "flux_error": -2.7733454255306737e-05,
+        "wing_rmse": 0.03891598434063438,
+        "noise_floor": 0.012120624890519198
+      }
+    },
+    {
+      "source_id": "1609273706932885376",
+      "gaia_ra": 210.72844421278444,
+      "gaia_dec": 54.31508201375267,
+      "pmra": 0.2348453706470428,
+      "pmdec": -4.711599198764726,
+      "parallax_snr": 21.00646,
+      "gaia_g": 16.381945,
+      "catalog_x": 326.4443404986273,
+      "catalog_y": 572.3097543853116,
+      "x": 327,
+      "y": 572,
+      "match_offset_px": 0.6361644918458972,
+      "peak": 24.048715687803394,
+      "sky_noise": 0.050110820506877006,
+      "number": 6,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.15369199910016407,
+          "flux_error": -0.09229420893941279,
+          "wing_rmse": 0.1583472761786638,
+          "noise_floor": 0.01509809632124482
+        },
+        "elliptical": {
+          "heldout_error": 0.15780325192205652,
+          "flux_error": -0.09208972578980748,
+          "wing_rmse": 0.16156407512205295,
+          "noise_floor": 0.015098801117955751
+        },
+        "moffat": {
+          "heldout_error": 0.060284547231762894,
+          "flux_error": -0.0003076906202467318,
+          "wing_rmse": 0.0563174814404692,
+          "noise_floor": 0.015412703714028373
+        },
+        "halo": {
+          "heldout_error": 0.0645905655476776,
+          "flux_error": 0.0023445602977149854,
+          "wing_rmse": 0.055658462214732536,
+          "noise_floor": 0.015421680283795022
+        },
+        "asymmetric": {
+          "heldout_error": 0.03291517188949967,
+          "flux_error": -0.006293228750477248,
+          "wing_rmse": 0.045845384780057126,
+          "noise_floor": 0.015392431383883801
+        },
+        "triple": {
+          "heldout_error": 0.0294311641478079,
+          "flux_error": -0.001874114921302056,
+          "wing_rmse": 0.045034420107639646,
+          "noise_floor": 0.015407403503604216
+        },
+        "sdss": {
+          "heldout_error": 0.0321457351780808,
+          "flux_error": 0.008222796229583594,
+          "wing_rmse": 0.053032574302747985,
+          "noise_floor": 0.015441555029243936
+        },
+        "empirical": {
+          "heldout_error": 0.02055974619843362,
+          "flux_error": 0.000717163929546063,
+          "wing_rmse": 0.049719044617759174,
+          "noise_floor": 0.015416172747686809
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.023187322412557995,
+        "flux_error": -0.00011472880258229559,
+        "wing_rmse": 0.04979870886898332,
+        "noise_floor": 0.015413357408550387
+      }
+    },
+    {
+      "source_id": "1609276661870360320",
+      "gaia_ra": 210.65626113815293,
+      "gaia_dec": 54.330167521032614,
+      "pmra": 1.2012458020585397,
+      "pmdec": -11.74431478067864,
+      "parallax_snr": 7.159671,
+      "gaia_g": 17.153864,
+      "catalog_x": 314.321612480883,
+      "catalog_y": 165.81392413134733,
+      "x": 315,
+      "y": 166,
+      "match_offset_px": 0.7034442799458646,
+      "peak": 10.656661767730188,
+      "sky_noise": 0.02837545718118263,
+      "number": 7,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.18562427337416607,
+          "flux_error": -0.09602810555597775,
+          "wing_rmse": 0.09073892774439415,
+          "noise_floor": 0.019528267545960265
+        },
+        "elliptical": {
+          "heldout_error": 0.17611793002461135,
+          "flux_error": -0.09485026698990316,
+          "wing_rmse": 0.09173108362598993,
+          "noise_floor": 0.019534978696374945
+        },
+        "moffat": {
+          "heldout_error": 0.08244665548100891,
+          "flux_error": 0.012594732929768194,
+          "wing_rmse": 0.03628533077410742,
+          "noise_floor": 0.020136540078862064
+        },
+        "halo": {
+          "heldout_error": 0.07948626923608593,
+          "flux_error": 0.010301150028263225,
+          "wing_rmse": 0.03668450552342262,
+          "noise_floor": 0.020123893888620032
+        },
+        "asymmetric": {
+          "heldout_error": 0.05296251081949063,
+          "flux_error": 0.008808799745899687,
+          "wing_rmse": 0.03306319052715436,
+          "noise_floor": 0.020115654595395913
+        },
+        "triple": {
+          "heldout_error": 0.04893208723266765,
+          "flux_error": 0.01458450089828667,
+          "wing_rmse": 0.03230160999436141,
+          "noise_floor": 0.02014751637342603
+        },
+        "sdss": {
+          "heldout_error": 0.053217937609328116,
+          "flux_error": -0.020114338129203428,
+          "wing_rmse": 0.03480840568557459,
+          "noise_floor": 0.01995533408386646
+        },
+        "empirical": {
+          "heldout_error": 0.02719527870760464,
+          "flux_error": -7.58065713248413e-05,
+          "wing_rmse": 0.03298882141181798,
+          "noise_floor": 0.02006654183252074
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.027647436917505017,
+        "flux_error": -0.002013106838725883,
+        "wing_rmse": 0.03277495808425685,
+        "noise_floor": 0.020055818375645424
+      }
+    },
+    {
+      "source_id": "1609302637832572288",
+      "gaia_ra": 210.7943183438007,
+      "gaia_dec": 54.49717776536035,
+      "pmra": -2.000034320293571,
+      "pmdec": -4.440766436156422,
+      "parallax_snr": 15.476791,
+      "gaia_g": 16.784077,
+      "catalog_x": 1994.3584343421776,
+      "catalog_y": 289.8588954447194,
+      "x": 1995,
+      "y": 290,
+      "match_offset_px": 0.6568995271866477,
+      "peak": 15.9805372001419,
+      "sky_noise": 0.02647534507798796,
+      "number": 8,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.17757564680159219,
+          "flux_error": -0.11581236107551171,
+          "wing_rmse": 0.12325084952733557,
+          "noise_floor": 0.014422877586510495
+        },
+        "elliptical": {
+          "heldout_error": 0.15801822466252624,
+          "flux_error": -0.11217005983584061,
+          "wing_rmse": 0.12674936197533604,
+          "noise_floor": 0.014441858136317818
+        },
+        "moffat": {
+          "heldout_error": 0.06775716870351092,
+          "flux_error": 0.004573492911625468,
+          "wing_rmse": 0.04387621079495737,
+          "noise_floor": 0.015037233549753858
+        },
+        "halo": {
+          "heldout_error": 0.0678089576121686,
+          "flux_error": -0.00685352205361114,
+          "wing_rmse": 0.044556701270189805,
+          "noise_floor": 0.014980002291485462
+        },
+        "asymmetric": {
+          "heldout_error": 0.046929415462814275,
+          "flux_error": -0.0036710100992900997,
+          "wing_rmse": 0.04154369890467003,
+          "noise_floor": 0.014995956293608321
+        },
+        "triple": {
+          "heldout_error": 0.041058882755752354,
+          "flux_error": -0.0036946707344204894,
+          "wing_rmse": 0.039141320535012195,
+          "noise_floor": 0.014995837061871669
+        },
+        "sdss": {
+          "heldout_error": 0.05511708787800795,
+          "flux_error": -0.019412365469217263,
+          "wing_rmse": 0.08171144535106642,
+          "noise_floor": 0.014916842276931514
+        },
+        "empirical": {
+          "heldout_error": 0.027630077014323955,
+          "flux_error": -0.0031391320260508765,
+          "wing_rmse": 0.03692252354713886,
+          "noise_floor": 0.014998618045544374
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.025565782371333723,
+        "flux_error": -0.002236108962700902,
+        "wing_rmse": 0.03681583141334004,
+        "noise_floor": 0.015003143119278903
+      }
+    },
+    {
+      "source_id": "1609298098050588416",
+      "gaia_ra": 210.92566538847638,
+      "gaia_dec": 54.381704272560036,
+      "pmra": -24.108699335734322,
+      "pmdec": -28.854142426254562,
+      "parallax_snr": 7.6544795,
+      "gaia_g": 18.060568,
+      "catalog_x": 1274.7467078079742,
+      "catalog_y": 1322.1875039200409,
+      "x": 1275,
+      "y": 1322,
+      "match_offset_px": 0.3151422767131171,
+      "peak": 5.591097391773404,
+      "sky_noise": 0.027007230192279297,
+      "number": 9,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.13661707231077563,
+          "flux_error": -0.0955036361954266,
+          "wing_rmse": 0.04462565987462872,
+          "noise_floor": 0.03532319771177644
+        },
+        "elliptical": {
+          "heldout_error": 0.13831715655467264,
+          "flux_error": -0.09116935168232564,
+          "wing_rmse": 0.0448916269072745,
+          "noise_floor": 0.03535168955708235
+        },
+        "moffat": {
+          "heldout_error": 0.06904722554350952,
+          "flux_error": 0.002993485723523392,
+          "wing_rmse": 0.030792483727703334,
+          "noise_floor": 0.03596512156775121
+        },
+        "halo": {
+          "heldout_error": 0.06713397095801253,
+          "flux_error": 0.008437479095871194,
+          "wing_rmse": 0.030874788575779775,
+          "noise_floor": 0.03600026850540862
+        },
+        "asymmetric": {
+          "heldout_error": 0.05780690155913282,
+          "flux_error": -0.00311426239252691,
+          "wing_rmse": 0.03018966625313275,
+          "noise_floor": 0.03592563965753835
+        },
+        "triple": {
+          "heldout_error": 0.048987555109592344,
+          "flux_error": 0.010948930482514274,
+          "wing_rmse": 0.03148434161211085,
+          "noise_floor": 0.036016458778570126
+        },
+        "sdss": {
+          "heldout_error": 0.04181105136451963,
+          "flux_error": 0.012824675307912063,
+          "wing_rmse": 0.030897213658671784,
+          "noise_floor": 0.03602856232071761
+        },
+        "empirical": {
+          "heldout_error": 0.036458464362263354,
+          "flux_error": 0.005366950824135403,
+          "wing_rmse": 0.030005465194711922,
+          "noise_floor": 0.0359804429634274
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.03780367675442323,
+        "flux_error": 0.005460281424516319,
+        "wing_rmse": 0.029902256807787325,
+        "noise_floor": 0.035981045334140156
+      }
+    },
+    {
+      "source_id": "1609279204491004160",
+      "gaia_ra": 210.7318321082686,
+      "gaia_dec": 54.45348357307326,
+      "pmra": 0.28063480254238515,
+      "pmdec": -2.1795368785558016,
+      "parallax_snr": 6.0581875,
+      "gaia_g": 18.548082,
+      "catalog_x": 1503.6975871840439,
+      "catalog_y": 128.32408845826853,
+      "x": 1504,
+      "y": 128,
+      "match_offset_px": 0.4432683611960054,
+      "peak": 3.1759941627444537,
+      "sky_noise": 0.026743405156410195,
+      "number": 10,
+      "best": "empirical",
+      "results": {
+        "gaussian": {
+          "heldout_error": 0.1484974759268519,
+          "flux_error": -0.09773987457251705,
+          "wing_rmse": 0.035310288894462506,
+          "noise_floor": 0.05379008003452362
+        },
+        "elliptical": {
+          "heldout_error": 0.14331629892392603,
+          "flux_error": -0.09780998434937095,
+          "wing_rmse": 0.03548272966508638,
+          "noise_floor": 0.05378954726223861
+        },
+        "moffat": {
+          "heldout_error": 0.08830358271396796,
+          "flux_error": -0.004207722515866476,
+          "wing_rmse": 0.02683450227803336,
+          "noise_floor": 0.05448703901975983
+        },
+        "halo": {
+          "heldout_error": 0.08307382773278459,
+          "flux_error": -0.00038597729930703095,
+          "wing_rmse": 0.026899236429410132,
+          "noise_floor": 0.05451533041241404
+        },
+        "asymmetric": {
+          "heldout_error": 0.06641189750831827,
+          "flux_error": -0.0015983470396197454,
+          "wing_rmse": 0.02664659720713991,
+          "noise_floor": 0.05450635837579047
+        },
+        "triple": {
+          "heldout_error": 0.08000712439666434,
+          "flux_error": -0.004244206805725168,
+          "wing_rmse": 0.027251877073355746,
+          "noise_floor": 0.054486762221695344
+        },
+        "sdss": {
+          "heldout_error": 0.08596249663348658,
+          "flux_error": -0.01995059708209248,
+          "wing_rmse": 0.03003229397020623,
+          "noise_floor": 0.05437035796923783
+        },
+        "empirical": {
+          "heldout_error": 0.05889838336027801,
+          "flux_error": -0.002536227945007312,
+          "wing_rmse": 0.02667282421762674,
+          "noise_floor": 0.05449940943239744
+        }
+      },
+      "empirical_repeat": {
+        "heldout_error": 0.05864894970317392,
+        "flux_error": -0.0004852186114866168,
+        "wing_rmse": 0.026679027328512583,
+        "noise_floor": 0.05451458618061082
+      }
+    }
+  ]
+}

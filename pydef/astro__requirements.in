@@ -1,2 +1,5 @@
+astropy
 constriction==0.5.0
+Flask
 numpy
+scipy

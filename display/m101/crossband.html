@@ -8,58 +8,16 @@
 :root{color-scheme:dark;--text:#f7efe1;--muted:#b9c8d3;--line:#334653;--accent:#86d9c4;--loss:#f2a083;--panel:#19232e}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#27404a,transparent 55%),#111821;color:var(--text);font:16px/1.58 system-ui,sans-serif}main{width:min(1120px,92%);margin:auto;padding:48px 0}h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(45px,7.6vw,98px);letter-spacing:-.06em;margin:16px 0}h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}p{max-width:74ch}a{color:var(--accent)}section{margin-top:40px}.figures,.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:25px}.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;overflow:hidden}img{width:100%;display:block;aspect-ratio:1;background:#10161f}.heat{image-rendering:pixelated}figcaption,.caption{padding:12px 15px;color:var(--muted);font-size:14px}.metrics strong{display:block;color:var(--accent);font:clamp(26px,4vw,47px)/1.12 Georgia,serif}.metrics span,.note{color:var(--muted)}.panel{padding:clamp(12px,3vw,24px)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:12px}th,td{padding:7px;border-bottom:1px solid var(--line);text-align:right}th:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}.gain{color:var(--accent)}.loss{color:var(--loss)}.note{font-size:14px;margin-top:14px}footer{margin-top:35px;border-top:1px solid var(--line);padding-top:16px}@media(max-width:650px){main{padding-top:24px}.figures,.metrics{grid-template-columns:1fr}th,td{font-size:13px;padding:5px}}
 </style>
 <main>
-<nav><a href="./">The Pinwheel Galaxy</a> / Shared light</nav>
+<nav><a href="./">The Pinwheel Galaxy</a> / Shared light · <a href="results.html">Compression results</a></nav>
 <header><h1>Shared light across filters</h1>
-<p>After decoding the <i>g</i>-band mosaic, the codec uses its sky-aligned brightness structure to predict exact pixel values in <i>r</i> and <i>i</i>. The probability model was selected on one set of spatial blocks and evaluated on the remaining blocks.</p></header>
-<div class="metrics">
-<div><strong id="target-saving"></strong><span>bytes saved on M101</span></div>
-<div><strong id="control-saving"></strong><span>bytes saved in the west control</span></div>
-<div><strong id="holdout-saving"></strong><span>estimated net bytes saved on held-out M101 blocks</span></div>
-</div>
+<p>After decoding the <i>g</i>-band mosaic, the codec uses its sky-aligned brightness structure to predict exact pixel values in <i>r</i> and <i>i</i>.</p></header>
 <div class="figures">
 <figure class="card"><img src="m101-shared-predictor.png" alt="Smoothed g-band predictor with M101's extended disk visible"><figcaption>Aligned <i>g</i>-band predictor. A weighted combination of 9″ and 45″ averages was selected in both target bands.</figcaption></figure>
 <figure class="card"><img class="heat" src="m101-brightness-gates.png" alt="Tile classifications based on the local g-band background"><figcaption>Reference brightness classes. Sky, intermediate, and bright tiles use separate probability tables.</figcaption></figure>
-<figure class="card"><img class="heat" src="m101-crossband-savings.png" alt="Held-out coding gain map with the largest gain near the center"><figcaption>Estimated gain on held-out tiles only. Teal saves bits, coral costs bits, and dark training blocks are omitted. Values are before model overhead.</figcaption></figure>
 </div>
 <section class="card panel">
-<h2>Does the gain depend on alignment?</h2>
-<p>Actual bytes saved against independent range coding. The three-band totals include the retained reference band and the model headers. Negative savings mean the code grew.</p>
-<table><thead><tr><th scope="col">Region</th><th scope="col">Aligned</th><th scope="col">Shifted</th><th scope="col">Rotated 90°</th></tr></thead><tbody id="comparison"></tbody></table>
+<h2>Archive comparison</h2>
+<p>See the <a href="results.html">M101 compression results</a> for verified savings across all 198 downloaded source frames.</p>
 </section>
-<section class="card panel">
-<h2>Where does it save?</h2>
-<p>Held-out contributions before model overhead, grouped by distance from each comparison center. A positive outer contribution shows the gain is spatially broader than the central aperture. The map does not separate diffuse light from compact sources.</p>
-<table><thead><tr><th scope="col">Radius</th><th scope="col">M101 bytes</th><th scope="col">West control bytes</th></tr></thead><tbody id="radial"></tbody></table>
-</section>
-<footer><a href="m101-crossband-results.json">Full model screen and measurements</a> · <a href="../../design/lossless-compression-design.md">Design and methods</a></footer>
 </main>
-<script>
-const format=new Intl.NumberFormat("en-US",{maximumFractionDigits:0});
-function cell(row,value,heading=false){
- const node=document.createElement(heading?"th":"td");
- if(heading){node.scope="row";node.textContent=value;}
- else{node.textContent=format.format(value);node.className=value>=0?"gain":"loss";}
- row.append(node);
-}
-fetch("m101-crossband-results.json").then(value=>value.json()).then(report=>{
- const savings=region=>region.triplet_baseline_bytes-region.triplet_actual_bytes;
- const heldout=region=>Object.values(region.bands).reduce((total,band)=>total+band.heldout_saving,0);
- document.querySelector("#target-saving").textContent=format.format(savings(report.m101));
- document.querySelector("#control-saving").textContent=format.format(savings(report.control));
- document.querySelector("#holdout-saving").textContent=format.format(heldout(report.m101));
- for(const [name,region] of [["M101",report.m101],["West control",report.control]]){
-  const row=document.querySelector("#comparison").insertRow();
-  cell(row,name,true);cell(row,savings(region));
-  for(const kind of ["shifted","rotated"]){
-   cell(row,Object.values(region.bands).reduce((sum,band)=>sum+band.baseline_bytes-band.controls[kind].bytes,0));
-  }
- }
- for(const [index,ring] of report.m101.radial_heldout.entries()){
-  const row=document.querySelector("#radial").insertRow();
-  cell(row,ring.inner_arcmin+"–"+ring.outer_arcmin+"′",true);
-  cell(row,ring.gross_saving_bytes);
-  cell(row,report.control.radial_heldout[index].gross_saving_bytes);
- }
-});
-</script>
 </html>

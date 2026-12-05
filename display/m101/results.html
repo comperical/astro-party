@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M101 compression results · Astro Party</title>
+<style>
+:root{color-scheme:dark;--bg:#10161e;--panel:#171f2a;--text:#f5f0e6;--muted:#b5c1cc;--accent:#64d1b7;--line:#344250}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{width:min(960px,92%);margin:auto;padding:32px 0 56px}a{color:var(--accent)}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.1}h1{font-size:clamp(40px,7vw,76px);margin:28px 0 12px}h2{font-size:clamp(28px,4vw,40px);margin:0 0 12px}p{max-width:70ch}section,figure{margin:24px 0;padding:clamp(14px,3vw,26px);background:var(--panel);border:1px solid var(--line);border-radius:14px}figure img{display:block;width:100%;height:auto;border-radius:8px}figcaption,.note{color:var(--muted);font-size:14px;margin-top:10px}.bars{list-style:none;padding:0}.bars li{margin-top:12px}.label{display:flex;justify-content:space-between;gap:12px}.track{background:var(--bg);height:9px;border-radius:9px}.track span{display:block;height:100%;width:var(--share);border-radius:inherit;background:var(--accent)}.track .baseline{background:var(--muted)}
+</style>
+<style>
+.samples{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px}.samples figure{margin:0;padding:0;border:0}
+.sample-stats{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}.sample-stats th,.sample-stats td{padding:8px;border-bottom:1px solid var(--line);text-align:right}.sample-stats th:first-child{text-align:left}
+</style>
+<main>
+<nav><a href="../">Shared Sky</a> / <a href="./">The Pinwheel Galaxy</a> / Results</nav>
+<header>
+<h1>M101 compression results</h1>
+<p>The complete M101 archive saved <strong>132.41 MB (19.77%)</strong> across all 198 downloaded SDSS frames. With spatial range coding, the original <strong>669.57 MB</strong> of bzip2 files became a <strong>537.17 MB</strong> ZIP archive.</p>
+</header>
+<section aria-labelledby="storage">
+<h2 id="storage">Archive size across all 198 frames</h2>
+<ul class="bars">
+<li><div class="label"><span>Original bzip2 downloads</span><strong>669,573,591 B</strong></div><div class="track" aria-hidden="true"><span class="baseline" style="--share:100%"></span></div></li>
+<li><div class="label"><span>Overlap archive</span><strong>650,582,990 B</strong></div><div class="track" aria-hidden="true"><span style="--share:97.16%"></span></div></li>
+<li><div class="label"><span>Tiled palette archive</span><strong>603,013,657 B</strong></div><div class="track" aria-hidden="true"><span style="--share:90.06%"></span></div></li>
+<li><div class="label"><span>Range-coded archive</span><strong>537,787,158 B</strong></div><div class="track" aria-hidden="true"><span style="--share:80.32%"></span></div></li>
+<li><div class="label"><span>Spatial range-coded archive</span><strong>537,166,442 B</strong></div><div class="track" aria-hidden="true"><span style="--share:80.23%"></span></div></li>
+</ul>
+<p><strong>Total saved</strong> 132,407,149 bytes. The spatial pass contributed 620,716 bytes of additional savings against the existing range archive (0.115%), including its probability tables. All 198 entries selected the spatial mode.</p>
+<p class="note">The archive size includes all FITS data, decoder metadata, and ZIP framing. Bars start at zero and use the total size of the downloaded bzip2 files as their shared scale. MB means one million bytes.</p>
+</section>
+<section>
+<h2>How the archive was made</h2>
+<p>The benchmark used all calibrated <i>g</i>, <i>r</i>, and <i>i</i> source exposures downloaded for M101. The codec applies overlap prediction to consecutive frames in the same filter, followed by tiled palettes and range coding. All 198 decoded FITS files matched the decompressed originals byte for byte. <a href="../#codec">See how the codec works.</a></p>
+</section>
+<section>
+<h2>Modeling individual stars</h2>
+<p><a href="stars/">Explore ten native SDSS star cutouts</a> and compare the profile fits, signed residuals, and held-out prediction errors.</p>
+</section>
+<section aria-labelledby="sampling">
+<h2 id="sampling">Sampling the range model</h2>
+<p>For each pixel in a tile, the sampler independently draws an exact FITS pixel word from that tile’s dictionary. A word that appeared <var>n</var> times in a tile of <var>N</var> pixels has probability <var>n</var> ÷ <var>N</var>. The draw uses the stored histograms and a fixed random seed of 42.</p>
+<div class="samples">
+<figure><img src="range-observed.png" loading="lazy" alt="Original r-band exposure near M101"><figcaption>Original exposure</figcaption></figure>
+<figure><img src="range-sample.png" loading="lazy" alt="Synthetic exposure drawn from the original exposure’s tile distributions"><figcaption>Synthetic draw</figcaption></figure>
+</div>
+<p class="note">Both views use the same brightness stretch and omit the first 128 rows, which the codec handles by overlap prediction. This is SDSS run 3712, camera column 3, field 187 in the <i>r</i> band. Local brightness distributions survive in the draw. Independent pixel placement can break up stars and other structure within a tile.</p>
+<h3>What makes the sample look synthetic?</h3>
+<p>The brightness distribution is close, and the means of corresponding tiles have a correlation of <strong>0.998</strong>. Inside the tiles, neighboring pixels in the original are strongly correlated. In the sample, that correlation is nearly zero.</p>
+<table class="sample-stats">
+<thead><tr><th scope="col">Measurement</th><th scope="col">Original</th><th scope="col">Sample</th></tr></thead>
+<tbody>
+<tr><th scope="row">Mean pixel value</th><td>0.21078</td><td>0.21029</td></tr>
+<tr><th scope="row">Median pixel value</th><td>0.14136</td><td>0.14136</td></tr>
+<tr><th scope="row">95th-percentile pixel value</th><td>0.60742</td><td>0.61133</td></tr>
+<tr><th scope="row">Standard deviation</th><td>0.55411</td><td>0.52814</td></tr>
+<tr><th scope="row">Horizontal neighbor correlation within tiles</th><td>0.857</td><td>−0.001</td></tr>
+<tr><th scope="row">Vertical neighbor correlation within tiles</th><td>0.863</td><td>−0.004</td></tr>
+<tr><th scope="row">Mean absolute horizontal neighbor difference within tiles</th><td>0.03987</td><td>0.06776</td></tr>
+<tr><th scope="row">Mean absolute horizontal neighbor difference across tile boundaries</th><td>0.03938</td><td>0.07538</td></tr>
+</tbody>
+</table>
+<p>Horizontal pixel jumps inside tiles are <strong>1.70× larger</strong> in the sample. Jumps across tile boundaries are another <strong>11% larger</strong> than jumps inside sampled tiles. That combination explains the grain and the visible grid. The codec stores pixel order in its lossless stream, while the sampler generates a new order from the per-tile distributions.</p>
+<p class="note">Statistics use the same 2,787,328 pixels shown in both previews, measured from FITS values before the display stretch. Neighbor correlations subtract each tile’s own mean before pooling adjacent pairs, so broad differences in brightness between tiles do not inflate the result.</p>
+<h3>A spatially correlated draw</h3>
+<p>The refined sampler generates a correlated Gaussian field across the exposure and uses its rank order to arrange the sampled values in each tile. Each tile keeps exactly the same sampled values, so the spatial draw changes where the pixels land while preserving the sample’s brightness statistics.</p>
+<figure><img src="range-spatial.png" loading="lazy" alt="Spatially correlated draw with smoother structure and visible tile boundaries"><figcaption>Spatial draw with the same display stretch as the original and independent draw.</figcaption></figure>
+<table class="sample-stats">
+<thead><tr><th scope="col">Measurement</th><th scope="col">Original</th><th scope="col">Independent</th><th scope="col">Spatial</th></tr></thead>
+<tbody>
+<tr><th scope="row">Horizontal neighbor correlation within tiles</th><td>0.857</td><td>−0.001</td><td>0.582</td></tr>
+<tr><th scope="row">Vertical neighbor correlation within tiles</th><td>0.863</td><td>−0.004</td><td>0.535</td></tr>
+<tr><th scope="row">Mean absolute horizontal jump across tile boundaries</th><td>0.03938</td><td>0.07538</td><td>0.06767</td></tr>
+</tbody>
+</table>
+<p>The spatial draw recovers some of the original’s local coherence. Tile boundaries are still more pronounced than in the exposure. These measurements describe sample fidelity.</p>
+<h3>Using the neighbors in the lossless codec</h3>
+<p>The encoder starts with pixels on a four-pixel grid inside each tile. It fills the gaps at two successive scales, decoding diagonal centers before the remaining pixels. Up to four already decoded neighbors estimate the next pixel’s brightness. The probability of a tile rank is proportional to its original count multiplied by a learned weight for that brightness context. Each spatially encoded frame carries 1,024 bytes of weights.</p>
+<figure><img src="range-conditional.png" loading="lazy" alt="Synthetic M101 exposure drawn from the coarse-to-fine codec’s conditional probabilities"><figcaption>A free-running draw from the lossless codec’s conditional distributions. Horizontal neighbor correlation reached 0.197, compared with −0.001 for independent draws and 0.857 in the original.</figcaption></figure>
+<figure><img src="range-conditional-2026.png" loading="lazy" alt="Second synthetic M101 exposure from the same conditional model"><figcaption>A second draw using seed 2026 and the same brightness stretch. Its horizontal neighbor correlation is 0.175.</figcaption></figure>
+<p>During compression, the neighbors are exact decoded pixels. In a separate diagnostic draw, even supplying the original neighbors and retaining the original four-pixel anchors only gave a horizontal correlation of 0.143. The conditional distributions are still too broad to reproduce the original texture, even with an exact guide.</p>
+<p class="note">In this exposure, the brightest 1% of pixels account for 95% of the squared deviation from tile means. Capping values at the 99th percentile before measuring the original reduces horizontal neighbor correlation from 0.857 to 0.729.</p>
+</section>
+<figure>
+<img src="m101-m101-color.png" alt="Color mosaic of the Pinwheel Galaxy and surrounding sky" width="1140" height="1140">
+<figcaption>The 57′ × 57′ M101 target mosaic derived from the source exposures.</figcaption>
+</figure>
+</main>
+</html>

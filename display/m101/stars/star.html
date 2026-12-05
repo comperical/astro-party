@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star fit · Astro Party</title>
+<link rel="stylesheet" href="stars.css">
+<script src="stars.js" defer></script>
+</head>
+<body>
+<main data-page="detail">
+<nav><a href="../../">Shared Sky</a> / <a href="../results.html">M101 results</a> / <a href="./">Ten stars</a></nav>
+<header>
+<h1 id="star-title">Star fit</h1>
+<p id="star-meta"></p>
+</header>
+<section aria-labelledby="comparison">
+<h2 id="comparison">Observation, fit, and synthetic exposure</h2>
+<label for="model-select">Model</label>
+<select id="model-select"></select>
+<figure>
+<div class="panels" id="panels"></div>
+<figcaption>The fit uses all available pixels inside the fitting radius. The synthetic exposure draws source photoelectrons from a Poisson distribution and adds background noise at the measured level. The first three panels share a brightness stretch. In the residual, orange means the observation is brighter than the fit, and blue means it is fainter. The color scale clips at ±5% of the observed peak.</figcaption>
+</figure>
+</section>
+<section aria-labelledby="scores">
+<h2 id="scores">Held-out scores</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th scope="col">Model</th><th scope="col">Core error</th><th scope="col">Aperture flux error</th><th scope="col">Wing RMSE</th></tr></thead>
+<tbody id="score-rows"></tbody>
+</table>
+</div>
+<p class="quiet">Core and aperture use a radius of seven native pixels. Wing RMSE uses radii of four to ten pixels and is reported in nanomaggies. Aperture flux errors are signed.</p>
+<p id="noise-floor" class="quiet" aria-live="polite"></p>
+</section>
+<nav id="star-nav" class="star-nav" aria-label="Previous and next stars"></nav>
+<noscript><p>Enable JavaScript to view the cutout comparison.</p></noscript>
+<p class="quiet" id="error" role="alert"></p>
+</main>
+</body>
+</html>

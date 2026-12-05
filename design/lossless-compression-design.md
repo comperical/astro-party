@@ -178,3 +178,13 @@ The standalone payloads are `/opt/rawdata/astro/m101/mosaics/{m101,control}-cros
 ```bash
 /opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/m101_crossband.py --display astro-party/display/m101 --archive-dir /opt/rawdata/astro/m101/mosaics
 ```
+
+### Coarse-to-fine spatial range coding
+
+The spatial pass starts with each tile's pixels on a four-pixel grid. At spacings of two and one, it decodes the diagonal centers, then the axial sites. The decoder averages the available neighbors from prior passes and maps that brightness to a bin using the tile's stored histogram. Each of the four refinement passes has a 16 × 16 table of quantized log₂ probability multipliers. An exact rank's weight is its tile count multiplied by the factor for its brightness bin and its neighbors' context. Normalizing those weights yields the categorical distribution for the range coder.
+
+Mode `T` uses the spatial model without frame overlap and mode `U` applies it after overlap prediction. Each entry stores the 1,024 signed table bytes before the usual range payload. The enhancement compares complete entries and retains the old entry whenever the new one is no smaller. Verification decodes the archive and compares every FITS byte with the source.
+
+Given an existing range archive, run the spatial pass and verify with `./pysrc/AstroEntry.py SpatialCompressSdssTool srcdir=/opt/rawdata/astro/m101 baseline=/path/to/range.zip archive=/path/to/spatial.zip`.
+
+On all 198 M101 source frames, spatial coding reduced the range archive from 537,787,158 to 537,166,442 bytes, saving 620,716 bytes after all model tables and ZIP framing. Total savings against the downloaded bzip2 files were 132,407,149 bytes (19.77%). All 198 entries selected a spatial mode. The [M101 results page](../display/m101/results.html) includes the full size comparison and a sample from the conditional model.

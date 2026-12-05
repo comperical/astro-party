@@ -4,6 +4,7 @@ import bz2
 import re
 import struct
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from itertools import islice
 from pathlib import Path
 from tempfile import NamedTemporaryFile, TemporaryDirectory
@@ -155,13 +156,13 @@ def enhancement_entries(archive):
             previous_rows = image(original)[-OVERLAP_ROWS:].copy()
 
 
-def enhance(baseline, output_archive, *, range_coding=False):
-    if range_coding:
-        from sdss_range_codec import RANGE_MODES, improve_entry as improve_range_entry
+def enhance(baseline, output_archive, *, range_coding=False, spatial=False):
+    if range_coding or spatial:
+        from sdss_range_codec import RANGE_MODES, SPATIAL_MODES, improve_entry as improve_range_entry
 
-        improve = improve_range_entry
-        modes = RANGE_MODES
-        label = "range"
+        improve = partial(improve_range_entry, spatial=spatial)
+        modes = SPATIAL_MODES if spatial else RANGE_MODES
+        label = "spatial" if spatial else "range"
     else:
         improve = improve_entry
         modes = (b"P", b"Y")
@@ -240,17 +241,18 @@ def decode(archive):
             seen.add(name)
             payload = stored.read(entry)
             mode, compressed = payload[:1], payload[1:]
-            if mode not in (b"B", b"X", b"P", b"Y", b"R", b"S"):
+            if mode not in (b"B", b"X", b"P", b"Y", b"R", b"S", b"T", b"U"):
                 raise ValueError(f"Unknown frame encoding: {name}")
             if mode in (b"P", b"Y"):
                 data = palette_decode(compressed, OVERLAP_ROWS if mode == b"Y" else 0)
-            elif mode in (b"R", b"S"):
+            elif mode in (b"R", b"S", b"T", b"U"):
                 from sdss_range_codec import decode as decode_range
 
-                data = decode_range(compressed, OVERLAP_ROWS if mode == b"S" else 0)
+                data = decode_range(compressed, OVERLAP_ROWS if mode in (b"S", b"U") else 0,
+                                    spatial=mode in (b"T", b"U"))
             else:
                 data = bz2.decompress(compressed)
-            if mode in (b"X", b"Y", b"S"):
+            if mode in (b"X", b"Y", b"S", b"U"):
                 if previous_key != (*key[:3], key[3] - 1):
                     raise ValueError(f"Missing overlap reference for {name}")
                 data = overlap_transform(data, previous_rows)

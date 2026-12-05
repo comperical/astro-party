@@ -9,6 +9,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 85% 0%,#20353b 0%,transparent 48%),var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}
 main{width:min(1080px,92%);margin:auto;padding:64px 0 48px}h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.04}h1{font-size:clamp(44px,8vw,104px);letter-spacing:-.06em}h2{font-size:clamp(28px,4vw,44px);letter-spacing:-.035em}.context,.legend,.metric small{color:var(--muted)}.context{margin-top:14px}header p:last-child{max-width:62ch;margin-top:22px}.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:32px 0 42px;border-block:1px solid var(--line)}.metric{padding:17px 12px 17px 0}.metric strong{display:block;color:var(--green);font:clamp(25px,4vw,45px)/1.2 Georgia,serif}.metric small{font-size:14px}
 section+section{margin-top:38px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:clamp(14px,3vw,26px);margin-top:16px}.strip{position:relative;overflow:hidden;isolation:isolate;background:#080a0d}.strip img{display:block;width:100%;height:auto}.strip img+img{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--split,50%)) 0 0)}.divider{position:absolute;top:0;bottom:0;left:var(--split,50%);border-left:2px solid white;pointer-events:none}.controls,.legend{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:12px}.controls input{min-width:48px;flex:1;accent-color:var(--green)}.legend{justify-content:flex-start;flex-wrap:wrap}.swatch{display:inline-block;width:.8em;height:.8em;border-radius:2px;margin-right:.4em}.caption{color:var(--muted);margin-top:12px;font-size:14px}footer{border-top:1px solid var(--line);margin-top:40px;padding-top:16px;color:var(--muted)}a{color:var(--green)}@media(max-width:540px){main{padding-top:32px}.metrics{grid-template-columns:1fr}.metric+.metric{border-top:1px solid var(--line)}.controls{gap:6px;font-size:13px}}
+.explanation p+p{margin-top:12px}.explanation h3{margin:0 0 10px}.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:16px 0 0;padding:0;list-style:none}.steps li{padding:14px;border:1px solid var(--line);border-radius:8px}.steps strong{display:block;color:var(--green)}.equation{margin-top:14px;padding:12px 14px;border-left:3px solid var(--green);background:var(--bg);overflow-wrap:anywhere}.bars{display:grid;gap:12px;margin:16px 0 0;padding:0;list-style:none}.bar-label{display:flex;flex-wrap:wrap;justify-content:space-between;gap:0 12px}.track{height:9px;background:var(--bg);border-radius:9px}.track span{display:block;width:var(--width);height:100%;background:var(--green);border-radius:inherit}.track .baseline{background:var(--muted)}.explanation summary{cursor:pointer;color:var(--green)}.explanation details p{margin-top:12px}
 </style>
 <main>
 <header>
@@ -43,7 +44,49 @@ section+section{margin-top:38px}.panel{background:var(--panel);border:1px solid 
 </figcaption>
 </figure>
 </section>
-<footer><a href="m101/">Explore the Pinwheel Galaxy</a> · <a href="local-palettes.html">Explore how local palettes improve compression</a> · Calibrated FITS frames from the SDSS Legacy Archive at MAST · <a href="../design/lossless-compression-design.md">Compression design and measurements</a></footer>
+<section class="explanation" id="codec">
+<h2>How the codec saves bytes</h2>
+<div class="panel">
+<h3>Predict the shared rows</h3>
+<ol class="steps">
+<li><strong>Reference</strong>Take the last 128 rows of the previous field in the same run, camera column, and filter.</li>
+<li><strong>Residual</strong>XOR those rows with the first 128 rows of the current field, one 32-bit pixel word at a time.</li>
+<li><strong>Reconstruction</strong>Decode the previous field and XOR its reference rows with the stored residual to recover the current rows.</li>
+</ol>
+<p class="equation"><var>R</var> = <var>C</var> ⊕ <var>P</var> &nbsp;→&nbsp; <var>C</var> = <var>R</var> ⊕ <var>P</var></p>
+<p class="caption"><var>C</var> is the current pixel word, <var>P</var> is the previous pixel word, and <var>R</var> is the stored residual. A repeated word produces zero. XOR cancels the reference exactly because <var>P</var> ⊕ <var>P</var> = 0. For example, 1010 ⊕ 1011 = 0001, and 0001 ⊕ 1011 = 1010.</p>
+</div>
+<div class="panel">
+<h3>Reuse pixel words within each frame</h3>
+<p>Outside the overlapping rows, the palette pass assigns short ranks to repeated 32-bit words within each tile. The range-coding pass reuses dictionary words across tiles of the same frame and encodes ranks using their observed frequencies. Each decoder reverses these steps to recover the original words.</p>
+<p class="equation">Ideal bits for a rank with probability <var>p</var> ≈ −log<sub>2</sub>(<var>p</var>)</p>
+<p class="caption">A rank with probability ½ costs about one bit in the ideal model, while a rank with probability ⅛ costs about three. The measured archive also includes dictionaries, frequency tables, FITS metadata, and ZIP framing.</p>
+</div>
+<figure class="panel" aria-labelledby="archive-size">
+<h3 id="archive-size">Storage for 320 SDSS frames</h3>
+<ul class="bars">
+<li><div class="bar-label"><span>Original bzip2 files</span><strong>1,013.44 MB</strong></div><div class="track" aria-hidden="true"><span class="baseline" style="--width:100%"></span></div></li>
+<li><div class="bar-label"><span>Overlap archive</span><strong>984.47 MB</strong></div><div class="track" aria-hidden="true"><span style="--width:97.14%"></span></div></li>
+<li><div class="bar-label"><span>Tiled palette archive</span><strong>910.98 MB</strong></div><div class="track" aria-hidden="true"><span style="--width:89.89%"></span></div></li>
+<li><div class="bar-label"><span>Range-coded archive</span><strong>810.12 MB</strong></div><div class="track" aria-hidden="true"><span style="--width:79.94%"></span></div></li>
+</ul>
+<figcaption class="caption">Bars start at zero and use the original bzip2 total as their shared scale. MB means one million bytes. Savings = 1 − (archive bytes ÷ source bytes), or 20.06% for the range-coded archive. All 320 decoded FITS frames were compared byte for byte against the decompressed originals.</figcaption>
+</figure>
+</section>
+<section class="explanation" id="serving">
+<h2>How this report reaches your browser</h2>
+<details class="panel">
+<summary>Flask, Tailscale Serve, and local access</summary>
+<ol class="steps">
+<li><strong>Browser</strong>Open the HTTPS URL printed by <code>RunServerTool</code> to reach the report from your tailnet.</li>
+<li><strong>Tailscale Serve</strong>Accepts HTTPS and forwards the request to the Flask HTTP port on the same machine.</li>
+<li><strong>Flask</strong>Serves the HTML, report data, and images from <code>display/</code>. The home URL loads <code>index.html</code>.</li>
+</ol>
+<p>At startup, <code>./AstroEntry.py RunServer</code> checks for a Serve proxy to the configured port. If the proxy is missing, it prints a command to configure it before starting Flask.</p>
+<p>Flask defaults to <code>http://127.0.0.1:8000/</code> on the server. Starting it with <code>host=0.0.0.0</code> also lets devices on the local network use <code>http://akamon.local:8000/</code>.</p>
+</details>
+</section>
+<footer><a href="m101/">Explore the Pinwheel Galaxy</a> · <a href="m101/results.html">M101 compression results</a> · <a href="local-palettes.html">Explore local palettes</a> · <a href="compression-lab.html">Open the compression lab</a> · Calibrated FITS frames from the SDSS Legacy Archive at MAST</footer>
 </main>
 <script>
 const slider = document.querySelector("#split");

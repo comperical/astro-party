@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ten stars near M101 · Astro Party</title>
+<link rel="stylesheet" href="stars.css">
+<script src="stars.js" defer></script>
+</head>
+<body>
+<main data-page="overview">
+<nav><a href="../../">Shared Sky</a> / <a href="../results.html">M101 results</a> / Ten stars</nav>
+<header>
+<h1>Ten stars near M101</h1>
+<p>How closely can a model reconstruct a single star? The test uses ten Gaia-matched foreground stars in 41 × 41 pixel cutouts from one native SDSS <i>r</i>-band exposure.</p>
+</header>
+<section aria-labelledby="performance">
+<h2 id="performance">Accuracy on held-out pixels</h2>
+<p>Each fit predicts five disjoint groups of pixels in turn. The error is ||prediction − observation||₂ ÷ ||observation||₂ within seven pixels of the observed peak, after subtracting the sky. The bars show the median across ten stars.</p>
+<div id="model-performance"></div>
+<p class="quiet" id="summary" aria-live="polite"></p>
+</section>
+<section aria-labelledby="gallery-heading">
+<h2 id="gallery-heading">Explore the ten cutouts</h2>
+<p>Open a star to compare model attempts, examine signed residuals, and inspect the flux errors. Each thumbnail uses a stretch tied to that star’s own peak.</p>
+<div class="gallery" id="gallery"></div>
+</section>
+<section aria-labelledby="method">
+<h2 id="method">How the test works</h2>
+<p>The Gaia DR3 positions were propagated to the SDSS observation date using catalog proper motions and projected onto the exposure’s FITS pixel grid. Selection used parallax, brightness, isolation, and detector position before any fits were compared. The ten cover five magnitude intervals, with two stars per interval.</p>
+<p>A robust sky plane is estimated from the outside of each cutout. The models fit native detector pixels within 12 pixels of the observed peak; the analytic profiles integrate over each pixel’s area. Images show the fit using all available fitting pixels. The accompanying scores use only predictions for pixels withheld from their fit.</p>
+<p>The Gaussian profile falls as exp(−<var>r</var>²/2). The Moffat profile falls as (1 + <var>r</var>²)<sup>−β</sup>, leaving broader wings. Later fits allow the core and halo to have different shapes or centers. The final fit learns a shared point-spread profile from the other nine stars’ registered cutouts, weighting closer stars more heavily. It fits the target’s brightness and subpixel position, allowing a modest change of shape when the signal is strong. For comparison, the SDSS pipeline profile is reconstructed from the archived calibration at each star’s detector position.</p>
+<p>The estimated noise floor combines the measured sky scatter with source shot noise based on the SDSS gain and per-column calibration. It is a guide to how much error a smooth profile can expect when compared with a single noisy exposure.</p>
+<p>These exploratory results apply to the ten isolated stars in this exposure.</p>
+<p><a href="measurements.json">Download the measurements and Gaia source IDs</a> · <a href="https://gea.esac.esa.int/archive/documentation/GDR3/index.html">Gaia DR3 documentation</a> · <a href="https://www.sdss4.org/dr17/imaging/images/">SDSS PSF documentation</a></p>
+</section>
+<noscript><p>Enable JavaScript to view the plots and cutout comparisons.</p></noscript>
+<p class="quiet" id="error" role="alert"></p>
+</main>
+</body>
+</html>
