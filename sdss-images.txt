@@ -1,0 +1,5 @@
+https://dr20.sdss.org/sas/dr20/prior-surveys/sdss4-dr17-eboss/photoObj/frames/301/2505/3/frame-u-002505-3-0038.fits.bz2
+https://dr20.sdss.org/sas/dr20/prior-surveys/sdss4-dr17-eboss/photoObj/frames/301/2505/3/frame-g-002505-3-0038.fits.bz2
+https://dr20.sdss.org/sas/dr20/prior-surveys/sdss4-dr17-eboss/photoObj/frames/301/2505/3/frame-r-002505-3-0038.fits.bz2
+https://dr20.sdss.org/sas/dr20/prior-surveys/sdss4-dr17-eboss/photoObj/frames/301/2505/3/frame-i-002505-3-0038.fits.bz2
+https://dr20.sdss.org/sas/dr20/prior-surveys/sdss4-dr17-eboss/photoObj/frames/301/2505/3/frame-z-002505-3-0038.fits.bz2

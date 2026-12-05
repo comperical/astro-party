@@ -1,0 +1,216 @@
+{
+  "model": "sqrt-coarse",
+  "development_sizes": {
+    "sqrt": 48478337,
+    "sqrt-fine": 49019183,
+    "sqrt-coarse": 48310035,
+    "cube-root": 48437580,
+    "cube-root-fine": 48516615,
+    "three-quarter": 49212156
+  },
+  "confirmation": [
+    {
+      "field": 162,
+      "band": "u",
+      "baseline": 2123667,
+      "estimates": {
+        "sqrt-coarse": 2072742
+      },
+      "actual": 2072780,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 162,
+      "band": "g",
+      "baseline": 2388455,
+      "estimates": {
+        "sqrt-coarse": 2310592
+      },
+      "actual": 2310631,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 162,
+      "band": "r",
+      "baseline": 2453841,
+      "estimates": {
+        "sqrt-coarse": 2369540
+      },
+      "actual": 2369577,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 162,
+      "band": "i",
+      "baseline": 3039638,
+      "estimates": {
+        "sqrt-coarse": 2887684
+      },
+      "actual": 2887724,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 162,
+      "band": "z",
+      "baseline": 2614070,
+      "estimates": {
+        "sqrt-coarse": 2532747
+      },
+      "actual": 2532787,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 163,
+      "band": "u",
+      "baseline": 2099813,
+      "estimates": {
+        "sqrt-coarse": 2050294
+      },
+      "actual": 2050334,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 163,
+      "band": "g",
+      "baseline": 2618696,
+      "estimates": {
+        "sqrt-coarse": 2532723
+      },
+      "actual": 2532763,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 163,
+      "band": "r",
+      "baseline": 2623146,
+      "estimates": {
+        "sqrt-coarse": 2522652
+      },
+      "actual": 2522690,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 163,
+      "band": "i",
+      "baseline": 2882000,
+      "estimates": {
+        "sqrt-coarse": 2747664
+      },
+      "actual": 2747703,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 163,
+      "band": "z",
+      "baseline": 2558080,
+      "estimates": {
+        "sqrt-coarse": 2476489
+      },
+      "actual": 2476526,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 203,
+      "band": "u",
+      "baseline": 2250897,
+      "estimates": {
+        "sqrt-coarse": 2190516
+      },
+      "actual": 2190555,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 203,
+      "band": "g",
+      "baseline": 2271789,
+      "estimates": {
+        "sqrt-coarse": 2198726
+      },
+      "actual": 2198767,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 203,
+      "band": "r",
+      "baseline": 2427625,
+      "estimates": {
+        "sqrt-coarse": 2341958
+      },
+      "actual": 2341998,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 203,
+      "band": "i",
+      "baseline": 2955396,
+      "estimates": {
+        "sqrt-coarse": 2810889
+      },
+      "actual": 2810929,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 203,
+      "band": "z",
+      "baseline": 2930821,
+      "estimates": {
+        "sqrt-coarse": 2816295
+      },
+      "actual": 2816335,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 204,
+      "band": "u",
+      "baseline": 2201945,
+      "estimates": {
+        "sqrt-coarse": 2145566
+      },
+      "actual": 2145604,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 204,
+      "band": "g",
+      "baseline": 2178302,
+      "estimates": {
+        "sqrt-coarse": 2111012
+      },
+      "actual": 2111052,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 204,
+      "band": "r",
+      "baseline": 2448533,
+      "estimates": {
+        "sqrt-coarse": 2360974
+      },
+      "actual": 2361012,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 204,
+      "band": "i",
+      "baseline": 3196898,
+      "estimates": {
+        "sqrt-coarse": 3025944
+      },
+      "actual": 3025982,
+      "model": "sqrt-coarse"
+    },
+    {
+      "field": 204,
+      "band": "z",
+      "baseline": 2795782,
+      "estimates": {
+        "sqrt-coarse": 2709610
+      },
+      "actual": 2709648,
+      "model": "sqrt-coarse"
+    }
+  ],
+  "baseline_bytes": 51059394,
+  "actual_bytes": 49215397,
+  "estimated_bytes": 49214617
+}

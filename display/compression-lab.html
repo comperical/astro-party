@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Compression lab · Astro Party</title>
+<style>
+:root{color-scheme:dark;--text:#f5f0e6;--muted:#b7c6d2;--line:#344250;--accent:#71dbc4;--loss:#f29b86}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#20383f,transparent 45%),#10161e;color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:1060px;width:92%;margin:auto;padding:48px 0}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.08}h1{font-size:clamp(45px,8vw,100px);letter-spacing:-.06em;margin:14px 0}h2{font-size:clamp(28px,4vw,44px);margin-bottom:12px}p{max-width:68ch}a{color:var(--accent)}section{margin-top:34px}.panel{padding:clamp(12px,3vw,24px);background:#171f2a;border:1px solid var(--line);border-radius:14px}.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}.facts strong{display:block;color:var(--accent);font:clamp(27px,5vw,48px)/1.1 Georgia,serif}.facts span,.note{color:var(--muted)}.note{font-size:14px;margin-top:12px}label{display:flex;align-items:center;gap:10px;margin-bottom:14px}input{accent-color:var(--accent)}.row{display:grid;grid-template-columns:minmax(128px,1fr) 1.1fr 72px;gap:12px;align-items:center;border-bottom:1px solid #293644;padding:5px 0}.row:last-child{border:0}.track{height:10px;background:#263440;position:relative;border-radius:8px}.track i{display:block;position:absolute;top:0;height:100%;border-radius:8px;background:var(--accent)}.track .loss{background:var(--loss)}.number{text-align:right;font-variant-numeric:tabular-nums}.positive{color:var(--accent)}.negative{color:var(--loss)}@media(max-width:560px){main{padding-top:24px}.facts{grid-template-columns:1fr}.row{font-size:13px;gap:6px;grid-template-columns:minmax(100px,1fr) .7fr 54px}}footer{margin-top:36px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+<main>
+<nav><a href="local-palettes.html">Local palettes</a> / Compression lab</nav>
+<header><h1>Compression lab</h1><p>Experiments compared against the verified range archive. The strongest tested change stores compact approximations of the tile histograms while keeping the FITS pixels exact.</p></header>
+<div class="facts">
+<div><strong>20</strong><span>development frames</span></div>
+<div><strong>40</strong><span>held-out screening frames</span></div>
+<div><strong>3.01%</strong><span>estimated savings from square-root histograms</span></div>
+</div>
+<section class="panel">
+<h2>What earned its storage cost?</h2>
+<label><input type="checkbox" id="fallback"> Keep the existing encoding when a candidate loses</label>
+<div id="chart"></div>
+<p class="note">Bars show estimated changes relative to the same 100,086,730 bytes of range-coded frame payloads. Negative values indicate larger payloads. Model and side-stream costs are included.</p>
+</section>
+
+<section class="panel" id="confirmation">
+<h2>What survived a real encode?</h2>
+<p>A coarser square-root table won the six-model comparison on the development fields. Its stored weights approximate the pixel probabilities. The decoder still recovers every original pixel word.</p>
+<div class="facts">
+<div><strong>3.61%</strong><span>measured reduction on four fresh fields</span></div>
+<div><strong>20 of 20</strong><span>frames saved bytes and decoded exactly</span></div>
+<div><strong>780 bytes</strong><span>estimate error across the validation set</span></div>
+</div>
+<p class="note">Measured payloads fell from 51,059,394 to 49,215,397 bytes. The 320-frame production archive remains the baseline.</p>
+</section>
+
+<footer><a href="compression-statistics.json">Frame-level benchmark data</a> · <a href="context-statistics.json">Context-model data</a> · <a href="quantized-histogram-confirmation.json">Validation data</a> · <a href="../design/lossless-compression-design.md">Design and methodology</a></footer>
+</main>
+<script>
+const candidates=[{"label":"Square-root histogram","retained":0.030131548256832702,"signed":0.03013154690936551,"count":40},{"label":"Log histogram","retained":0.010342977278190701,"signed":0.010342979533850293,"count":40},{"label":"Band-specific tile geometry","retained":0.005990844144302701,"signed":0.005204226374465426,"count":24},{"label":"Reuse prior frame dictionary","retained":0.003145801646232223,"signed":0.003145801646232223,"count":40},{"label":"Separate dictionary streams","retained":0.002132450525659096,"signed":0.002132450525659096,"count":40},{"label":"Byte-coded dictionary gaps","retained":0.0008909872467608843,"signed":0.0008002559380249509,"count":28},{"label":"Separate overlap mask","retained":0.0006424827746895118,"signed":0.0003702888484817118,"count":26},{"label":"LZMA overlap stream","retained":1.874374355121803e-05,"signed":-0.008148043202130792,"count":1},{"label":"Checkerboard histograms","retained":0.0,"signed":-0.046509961910035424,"count":0},{"label":"Alternating-column histograms","retained":0.0,"signed":-0.046115823746065036,"count":0},{"label":"LZMA dictionary stream","retained":0.0,"signed":-0.009797612530652165,"count":0},{"label":"LZMA histogram stream","retained":0.0,"signed":-0.010950462663731746,"count":0},{"label":"Masked overlap with byte planes","retained":0.0,"signed":-0.013519944152436592,"count":0},{"label":"Alternating-row histograms","retained":0.0,"signed":-0.046383301762381486,"count":0},{"label":"Left and above","retained":0.0005159625057187901,"signed":0.0004694828175523369,"count":null},{"label":"Left pixel","retained":0.00029805149993410716,"signed":-0.000173679367884234,"count":null},{"label":"Pixel above","retained":0.0002906978777306442,"signed":-0.00010150196734372279,"count":null},{"label":"Earlier g-band frame","retained":0.0,"signed":-8.178906434449402e-05,"count":null},{"label":"Earlier g-band gradient","retained":0.0,"signed":-1.5966152555888277e-05,"count":null}];
+const toggle=document.querySelector("#fallback");
+const chart=document.querySelector("#chart");
+function render(){
+ const key=toggle.checked?"retained":"signed";
+ const sorted=[...candidates].sort((a,b)=>b[key]-a[key]);
+ const min=toggle.checked?0:Math.min(0,...sorted.map(x=>x[key]));
+ const max=Math.max(...sorted.map(x=>x[key]));
+ const zero=(-min)/(max-min)*100;
+ chart.replaceChildren();
+ for(const entry of sorted){
+  const value=entry[key];
+  const row=document.createElement("div");row.className="row";
+  const label=document.createElement("span");label.textContent=entry.label;
+  const track=document.createElement("span");track.className="track";track.ariaHidden="true";
+  const bar=document.createElement("i");
+  const end=(value-min)/(max-min)*100;
+  bar.style.left=Math.min(end,zero)+"%";bar.style.width=Math.abs(end-zero)+"%";
+  if(value<0)bar.className="loss";track.append(bar);
+  const number=document.createElement("span");
+  number.className="number "+(value<0?"negative":"positive");
+  number.textContent=(value>0?"+":"")+(100*value).toFixed(2)+"%";
+  row.append(label,track,number);chart.append(row);
+ }
+}
+toggle.addEventListener("input",render);
+render();
+</script>
+</html>

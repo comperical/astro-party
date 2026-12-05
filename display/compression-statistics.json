@@ -1,0 +1,2353 @@
+{
+  "development_blocks": [
+    [
+      154,
+      155
+    ],
+    [
+      177,
+      178
+    ]
+  ],
+  "holdout_blocks": [
+    [
+      160,
+      161
+    ],
+    [
+      169,
+      170
+    ],
+    [
+      198,
+      199
+    ],
+    [
+      209,
+      210
+    ]
+  ],
+  "baseline_bytes": 100086730,
+  "reference_error_bytes": -1528,
+  "shortlist": {
+    "u": [
+      [
+        32,
+        32
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        16,
+        24
+      ]
+    ],
+    "g": [
+      [
+        16,
+        16
+      ],
+      [
+        16,
+        24
+      ],
+      [
+        24,
+        32
+      ]
+    ],
+    "r": [
+      [
+        32,
+        32
+      ],
+      [
+        24,
+        32
+      ],
+      [
+        16,
+        16
+      ]
+    ],
+    "i": [
+      [
+        24,
+        32
+      ],
+      [
+        32,
+        32
+      ],
+      [
+        16,
+        24
+      ]
+    ],
+    "z": [
+      [
+        24,
+        32
+      ],
+      [
+        16,
+        32
+      ],
+      [
+        16,
+        24
+      ]
+    ]
+  },
+  "band_policy": {
+    "u": "sqrt",
+    "g": "sqrt",
+    "r": "sqrt",
+    "i": "sqrt",
+    "z": "sqrt"
+  },
+  "development": [
+    {
+      "field": 154,
+      "band": "u",
+      "baseline": 2287838,
+      "reference": 2287799.244573988,
+      "components": {
+        "dictionary_bytes": 54311,
+        "histogram_bytes": 117809,
+        "rank_bytes": 1815521,
+        "overlap_and_fits_bytes": 300129,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2386583.0618638014,
+        "tile-12x24": 2298495.2227743873,
+        "tile-16x16": 2288657.0693824636,
+        "tile-16x24": 2273802.767128008,
+        "tile-16x32": 2280033.5912789805,
+        "tile-24x32": 2272985.7518946463,
+        "tile-24x48": 2306887.595479942,
+        "tile-32x32": 2287799.244573988,
+        "sqrt": 2232187.519389546,
+        "log": 2260607.2999626542,
+        "row-parity": 2375628.6546816975,
+        "column-parity": 2374990.464433081,
+        "checkerboard": 2376029.6292180857,
+        "byte-gaps": 2287537.244573988,
+        "tile-32x48": 2319147.865676513,
+        "tile-32x64": 2361336.061580787,
+        "tile-48x48": 2361757.093948855,
+        "tile-64x32": 2389071.9767985228,
+        "overlap-mask": 2291813.244573988,
+        "overlap-mask-planes": 2336005.244573988,
+        "overlap-lzma": 2310047.244573988,
+        "previous-dictionary": 2285021.244573988,
+        "separate-dictionaries": 2286637.244573988,
+        "dictionary-lzma": 2303645.244573988,
+        "histogram-lzma": 2302527.244573988
+      }
+    },
+    {
+      "field": 154,
+      "band": "g",
+      "baseline": 2240534,
+      "reference": 2240495.280099337,
+      "components": {
+        "dictionary_bytes": 68215,
+        "histogram_bytes": 127170,
+        "rank_bytes": 1759781,
+        "overlap_and_fits_bytes": 285300,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2358404.4607617324,
+        "tile-12x24": 2277269.0651874216,
+        "tile-16x16": 2231771.6033816338,
+        "tile-16x24": 2243393.4372217306,
+        "tile-16x32": 2266826.7649530647,
+        "tile-24x32": 2240495.280099337,
+        "sqrt": 2180817.512983853,
+        "log": 2212695.140208602,
+        "row-parity": 2335936.481815623,
+        "column-parity": 2335775.5588461272,
+        "checkerboard": 2335975.3685282087,
+        "byte-gaps": 2241400.280099337,
+        "tile-24x48": 2299487.9671414522,
+        "tile-32x32": 2238223.6296477197,
+        "tile-32x48": 2295956.738798068,
+        "tile-32x64": 2354557.741891307,
+        "tile-48x48": 2309329.236233447,
+        "tile-64x32": 2287958.582181924,
+        "overlap-mask": 2238048.280099337,
+        "overlap-mask-planes": 2281417.280099337,
+        "overlap-lzma": 2269960.280099337,
+        "previous-dictionary": 2236739.280099337,
+        "separate-dictionaries": 2238524.280099337,
+        "dictionary-lzma": 2260541.280099337,
+        "histogram-lzma": 2257970.280099337
+      }
+    },
+    {
+      "field": 154,
+      "band": "r",
+      "baseline": 2637096,
+      "reference": 2637059.1767103095,
+      "components": {
+        "dictionary_bytes": 107050,
+        "histogram_bytes": 186109,
+        "rank_bytes": 2053235,
+        "overlap_and_fits_bytes": 290636,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2736014.5976822176,
+        "tile-12x24": 2646337.518866783,
+        "tile-16x16": 2647174.013208828,
+        "tile-16x24": 2626139.150874326,
+        "tile-16x32": 2628730.7107921625,
+        "tile-24x32": 2637059.1767103095,
+        "sqrt": 2551896.196893152,
+        "log": 2610065.4386835177,
+        "row-parity": 2769010.4262552448,
+        "column-parity": 2768988.443655909,
+        "checkerboard": 2769079.081926395,
+        "byte-gaps": 2633592.1767103095,
+        "tile-24x48": 2670288.587562033,
+        "tile-32x32": 2666499.1298231483,
+        "tile-32x48": 2694332.33342995,
+        "tile-32x64": 2731504.948830584,
+        "tile-48x48": 2760166.5501866103,
+        "tile-64x32": 2818666.953025243,
+        "overlap-mask": 2636966.1767103095,
+        "overlap-mask-planes": 2672261.1767103095,
+        "overlap-lzma": 2651540.1767103095,
+        "previous-dictionary": 2632648.1767103095,
+        "separate-dictionaries": 2631768.1767103095,
+        "dictionary-lzma": 2664290.1767103095,
+        "histogram-lzma": 2668055.1767103095
+      }
+    },
+    {
+      "field": 154,
+      "band": "i",
+      "baseline": 2884917,
+      "reference": 2884877.76209593,
+      "components": {
+        "dictionary_bytes": 257673,
+        "histogram_bytes": 248323,
+        "rank_bytes": 2106605,
+        "overlap_and_fits_bytes": 272248,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 3067389.882640647,
+        "tile-12x24": 2925188.3280829573,
+        "tile-16x16": 2887380.284836265,
+        "tile-16x24": 2874962.398993561,
+        "tile-16x32": 2884877.76209593,
+        "sqrt": 2774289.228076511,
+        "log": 2861993.750693289,
+        "row-parity": 3051019.959799996,
+        "column-parity": 3050555.4344657613,
+        "checkerboard": 3051404.257877258,
+        "byte-gaps": 2878110.76209593,
+        "tile-24x32": 2848767.211194649,
+        "tile-24x48": 2892398.8408221425,
+        "tile-32x32": 2844413.278556678,
+        "tile-32x48": 2887420.813850346,
+        "tile-32x64": 2936612.4836808904,
+        "tile-48x48": 2905926.95912319,
+        "tile-64x32": 2903785.136704887,
+        "overlap-mask": 2881946.76209593,
+        "overlap-mask-planes": 2911379.76209593,
+        "overlap-lzma": 2901682.76209593,
+        "previous-dictionary": 2867981.76209593,
+        "separate-dictionaries": 2874830.76209593,
+        "dictionary-lzma": 2931793.76209593,
+        "histogram-lzma": 2931255.76209593
+      }
+    },
+    {
+      "field": 154,
+      "band": "z",
+      "baseline": 2584927,
+      "reference": 2584890.393873416,
+      "components": {
+        "dictionary_bytes": 84794,
+        "histogram_bytes": 157021,
+        "rank_bytes": 2046695,
+        "overlap_and_fits_bytes": 296351,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2716748.084521396,
+        "tile-12x24": 2611906.1572263036,
+        "tile-16x16": 2596985.8168074065,
+        "tile-16x24": 2582111.6625580285,
+        "tile-16x32": 2582734.4941275227,
+        "tile-24x32": 2570903.621905489,
+        "tile-24x48": 2607150.533415919,
+        "tile-32x32": 2584890.393873416,
+        "sqrt": 2512890.605521785,
+        "log": 2557342.7317048055,
+        "row-parity": 2698290.298537082,
+        "column-parity": 2697462.50084033,
+        "checkerboard": 2697829.896429925,
+        "byte-gaps": 2582421.393873416,
+        "tile-32x48": 2618187.937585412,
+        "tile-32x64": 2657349.509703602,
+        "tile-48x48": 2657823.6104760375,
+        "tile-64x32": 2679793.6834775764,
+        "overlap-mask": 2585976.393873416,
+        "overlap-mask-planes": 2618522.393873416,
+        "overlap-lzma": 2598116.393873416,
+        "previous-dictionary": 2581283.393873416,
+        "separate-dictionaries": 2581180.393873416,
+        "dictionary-lzma": 2602977.393873416,
+        "histogram-lzma": 2608826.393873416
+      }
+    },
+    {
+      "field": 155,
+      "band": "u",
+      "baseline": 2190590,
+      "reference": 2190553.0177484034,
+      "components": {
+        "dictionary_bytes": 48682,
+        "histogram_bytes": 104391,
+        "rank_bytes": 1729431,
+        "overlap_and_fits_bytes": 308020,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2317695.4884943636,
+        "tile-12x24": 2228152.1321485005,
+        "tile-16x16": 2203530.9850224634,
+        "tile-16x24": 2198190.6260909,
+        "tile-16x32": 2209347.677885102,
+        "tile-24x32": 2189549.2891342696,
+        "tile-24x48": 2232432.1379163014,
+        "tile-32x32": 2190553.0177484034,
+        "sqrt": 2141270.2128832033,
+        "log": 2163749.144816741,
+        "row-parity": 2269176.904730964,
+        "column-parity": 2267615.142343688,
+        "checkerboard": 2269278.1805270263,
+        "byte-gaps": 2190906.0177484034,
+        "tile-32x48": 2232865.519278051,
+        "tile-32x64": 2282510.2890559128,
+        "tile-48x48": 2252618.6655785823,
+        "tile-64x32": 2244084.3681522077,
+        "overlap-mask": 2193867.0177484034,
+        "overlap-mask-planes": 2236795.0177484034,
+        "overlap-lzma": 2207650.0177484034,
+        "previous-dictionary": 2189187.0177484034,
+        "separate-dictionaries": 2189542.0177484034,
+        "dictionary-lzma": 2202820.0177484034,
+        "histogram-lzma": 2202215.0177484034
+      }
+    },
+    {
+      "field": 155,
+      "band": "g",
+      "baseline": 2321234,
+      "reference": 2321193.6326144906,
+      "components": {
+        "dictionary_bytes": 76307,
+        "histogram_bytes": 138772,
+        "rank_bytes": 1816384,
+        "overlap_and_fits_bytes": 289702,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2407255.585506348,
+        "tile-12x24": 2335485.6753272125,
+        "tile-16x16": 2317353.992166338,
+        "tile-16x24": 2313549.909493181,
+        "tile-16x32": 2327995.9129450517,
+        "tile-24x32": 2321193.6326144906,
+        "sqrt": 2256241.3791655404,
+        "log": 2292839.6413061884,
+        "row-parity": 2423706.0105981417,
+        "column-parity": 2423409.821811998,
+        "checkerboard": 2423869.16011279,
+        "byte-gaps": 2321414.6326144906,
+        "tile-24x48": 2366304.605509219,
+        "tile-32x32": 2335067.699888901,
+        "tile-32x48": 2376817.811468659,
+        "tile-32x64": 2425156.297251874,
+        "tile-48x48": 2413709.54938355,
+        "tile-64x32": 2424915.000513357,
+        "overlap-mask": 2319742.6326144906,
+        "overlap-mask-planes": 2364013.6326144906,
+        "overlap-lzma": 2346316.6326144906,
+        "previous-dictionary": 2316346.6326144906,
+        "separate-dictionaries": 2318371.6326144906,
+        "dictionary-lzma": 2339567.6326144906,
+        "histogram-lzma": 2339386.6326144906
+      }
+    },
+    {
+      "field": 155,
+      "band": "r",
+      "baseline": 2526193,
+      "reference": 2526154.1927081877,
+      "components": {
+        "dictionary_bytes": 103165,
+        "histogram_bytes": 171665,
+        "rank_bytes": 1968549,
+        "overlap_and_fits_bytes": 282746,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2677528.4860749254,
+        "tile-12x24": 2583450.7520499714,
+        "tile-16x16": 2535058.7876885915,
+        "tile-16x24": 2539444.472364369,
+        "tile-16x32": 2557112.6555614513,
+        "tile-24x32": 2526154.1927081877,
+        "sqrt": 2448602.179842872,
+        "log": 2498920.01900182,
+        "row-parity": 2649216.7048010444,
+        "column-parity": 2648291.065700677,
+        "checkerboard": 2649325.342060431,
+        "byte-gaps": 2524449.1927081877,
+        "tile-24x48": 2587630.785338453,
+        "tile-32x32": 2523761.337499528,
+        "tile-32x48": 2581566.280254323,
+        "tile-32x64": 2638432.289222153,
+        "tile-48x48": 2597886.3894154,
+        "tile-64x32": 2582021.972082689,
+        "overlap-mask": 2524072.1927081877,
+        "overlap-mask-planes": 2559516.1927081877,
+        "overlap-lzma": 2550185.1927081877,
+        "previous-dictionary": 2521872.1927081877,
+        "separate-dictionaries": 2521760.1927081877,
+        "dictionary-lzma": 2551794.1927081877,
+        "histogram-lzma": 2556090.1927081877
+      }
+    },
+    {
+      "field": 155,
+      "band": "i",
+      "baseline": 2925108,
+      "reference": 2925069.224998839,
+      "components": {
+        "dictionary_bytes": 224405,
+        "histogram_bytes": 259262,
+        "rank_bytes": 2132297,
+        "overlap_and_fits_bytes": 309076,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 3087098.4776460696,
+        "tile-12x24": 2956723.952556258,
+        "tile-16x16": 2962550.3837816594,
+        "tile-16x24": 2929988.31429059,
+        "tile-16x32": 2925069.224998839,
+        "sqrt": 2810818.7708253637,
+        "log": 2902917.610796095,
+        "row-parity": 3097212.9534951,
+        "column-parity": 3097480.29216179,
+        "checkerboard": 3097751.1289636213,
+        "byte-gaps": 2913371.224998839,
+        "tile-24x32": 2922917.2236782047,
+        "tile-24x48": 2943245.487326869,
+        "tile-32x32": 2949471.735233446,
+        "tile-32x48": 2966986.893841132,
+        "tile-32x64": 2997433.3563992037,
+        "tile-48x48": 3030515.7192481346,
+        "tile-64x32": 3095545.5467206207,
+        "overlap-mask": 2923592.224998839,
+        "overlap-mask-planes": 2951840.224998839,
+        "overlap-lzma": 2935502.224998839,
+        "previous-dictionary": 2915000.224998839,
+        "separate-dictionaries": 2914220.224998839,
+        "dictionary-lzma": 2969401.224998839,
+        "histogram-lzma": 2970508.224998839
+      }
+    },
+    {
+      "field": 155,
+      "band": "z",
+      "baseline": 2361641,
+      "reference": 2361602.003180795,
+      "components": {
+        "dictionary_bytes": 70137,
+        "histogram_bytes": 130753,
+        "rank_bytes": 1905973,
+        "overlap_and_fits_bytes": 254710,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2574376.6597225154,
+        "tile-12x24": 2465792.5326096844,
+        "tile-16x16": 2401947.48134311,
+        "tile-16x24": 2410990.4084904697,
+        "tile-16x32": 2432447.13408636,
+        "tile-24x32": 2383767.546820127,
+        "tile-24x48": 2444604.032922607,
+        "tile-32x32": 2361602.003180795,
+        "sqrt": 2301299.9623812158,
+        "log": 2334912.714979479,
+        "row-parity": 2456925.4096807726,
+        "column-parity": 2455945.3267713133,
+        "checkerboard": 2456983.503164321,
+        "byte-gaps": 2360317.003180795,
+        "tile-32x48": 2424857.822321694,
+        "tile-32x64": 2485024.354717912,
+        "tile-48x48": 2410281.4382211603,
+        "tile-64x32": 2347108.027340726,
+        "overlap-mask": 2358991.003180795,
+        "overlap-mask-planes": 2391812.003180795,
+        "overlap-lzma": 2387673.003180795,
+        "previous-dictionary": 2355769.003180795,
+        "separate-dictionaries": 2358805.003180795,
+        "dictionary-lzma": 2377622.003180795,
+        "histogram-lzma": 2381490.003180795
+      }
+    },
+    {
+      "field": 177,
+      "band": "u",
+      "baseline": 2151529,
+      "reference": 2151489.58455896,
+      "components": {
+        "dictionary_bytes": 49383,
+        "histogram_bytes": 102365,
+        "rank_bytes": 1706993,
+        "overlap_and_fits_bytes": 292720,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2317541.709675837,
+        "tile-12x24": 2224937.1335429875,
+        "tile-16x16": 2174948.076362111,
+        "tile-16x24": 2183122.927408873,
+        "tile-16x32": 2205903.4366663177,
+        "tile-24x32": 2167200.9532594765,
+        "tile-24x48": 2227023.13085669,
+        "tile-32x32": 2151489.58455896,
+        "sqrt": 2103466.6215639673,
+        "log": 2125915.40131616,
+        "row-parity": 2228838.6612436045,
+        "column-parity": 2226957.724131672,
+        "checkerboard": 2228847.950183374,
+        "byte-gaps": 2151563.58455896,
+        "tile-32x48": 2213105.6112848856,
+        "tile-32x64": 2276349.641477428,
+        "tile-48x48": 2206411.146074052,
+        "tile-64x32": 2152839.8486550064,
+        "overlap-mask": 2154694.58455896,
+        "overlap-mask-planes": 2196396.58455896,
+        "overlap-lzma": 2177758.58455896,
+        "previous-dictionary": 2148634.58455896,
+        "separate-dictionaries": 2150347.58455896,
+        "dictionary-lzma": 2165967.58455896,
+        "histogram-lzma": 2164205.58455896
+      }
+    },
+    {
+      "field": 177,
+      "band": "g",
+      "baseline": 2295220,
+      "reference": 2295182.759014772,
+      "components": {
+        "dictionary_bytes": 76314,
+        "histogram_bytes": 137544,
+        "rank_bytes": 1811867,
+        "overlap_and_fits_bytes": 269429,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2387256.754693863,
+        "tile-12x24": 2311572.231994543,
+        "tile-16x16": 2286782.9612008943,
+        "tile-16x24": 2287347.491279063,
+        "tile-16x32": 2304497.578702337,
+        "tile-24x32": 2295182.759014772,
+        "sqrt": 2230485.8427182427,
+        "log": 2266838.4363572868,
+        "row-parity": 2397638.395597111,
+        "column-parity": 2397602.1020789556,
+        "checkerboard": 2397779.457659552,
+        "byte-gaps": 2295685.759014772,
+        "tile-24x48": 2344853.2326384643,
+        "tile-32x32": 2308710.3211978516,
+        "tile-32x48": 2354632.1379024545,
+        "tile-32x64": 2405172.1650546947,
+        "tile-48x48": 2394078.1417072415,
+        "tile-64x32": 2412398.47809993,
+        "overlap-mask": 2294521.759014772,
+        "overlap-mask-planes": 2328656.759014772,
+        "overlap-lzma": 2312098.759014772,
+        "previous-dictionary": 2291509.759014772,
+        "separate-dictionaries": 2292316.759014772,
+        "dictionary-lzma": 2316101.759014772,
+        "histogram-lzma": 2314091.759014772
+      }
+    },
+    {
+      "field": 177,
+      "band": "r",
+      "baseline": 2588237,
+      "reference": 2588199.9648184637,
+      "components": {
+        "dictionary_bytes": 172524,
+        "histogram_bytes": 166970,
+        "rank_bytes": 1970151,
+        "overlap_and_fits_bytes": 278526,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2785838.9310579672,
+        "tile-12x24": 2670455.640089634,
+        "tile-16x16": 2600854.381325092,
+        "tile-16x24": 2615519.522015883,
+        "tile-16x32": 2642349.3810347663,
+        "tile-24x32": 2588199.9648184637,
+        "sqrt": 2509764.312935696,
+        "log": 2560918.289420433,
+        "row-parity": 2706623.213695566,
+        "column-parity": 2705516.960575783,
+        "checkerboard": 2706479.0207757484,
+        "byte-gaps": 2587078.9648184637,
+        "tile-24x48": 2662281.219160977,
+        "tile-32x32": 2564410.6927168854,
+        "tile-32x48": 2639943.6923645823,
+        "tile-32x64": 2704846.7287306525,
+        "tile-48x48": 2624355.928865734,
+        "tile-64x32": 2553959.6780102924,
+        "overlap-mask": 2586060.9648184637,
+        "overlap-mask-planes": 2616424.9648184637,
+        "overlap-lzma": 2618110.9648184637,
+        "previous-dictionary": 2574360.9648184637,
+        "separate-dictionaries": 2581223.9648184637,
+        "dictionary-lzma": 2618928.9648184637,
+        "histogram-lzma": 2622478.9648184637
+      }
+    },
+    {
+      "field": 177,
+      "band": "i",
+      "baseline": 2750819,
+      "reference": 2750781.9227721477,
+      "components": {
+        "dictionary_bytes": 229301,
+        "histogram_bytes": 228196,
+        "rank_bytes": 2041983,
+        "overlap_and_fits_bytes": 251273,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2934566.614726873,
+        "tile-12x24": 2791427.0395301506,
+        "tile-16x16": 2738844.947930106,
+        "tile-16x24": 2736056.100651827,
+        "tile-16x32": 2750781.9227721477,
+        "sqrt": 2647999.355688638,
+        "log": 2725091.6807492753,
+        "row-parity": 2904525.5016082637,
+        "column-parity": 2904732.1523419693,
+        "checkerboard": 2904785.495743512,
+        "byte-gaps": 2743571.9227721477,
+        "tile-24x32": 2699858.5259521874,
+        "tile-24x48": 2756027.285020621,
+        "tile-32x32": 2684653.4784815065,
+        "tile-32x48": 2740217.64249965,
+        "tile-32x64": 2800995.98187274,
+        "tile-48x48": 2739006.773555421,
+        "tile-64x32": 2707898.2899643597,
+        "overlap-mask": 2748628.9227721477,
+        "overlap-mask-planes": 2777711.9227721477,
+        "overlap-lzma": 2780453.9227721477,
+        "previous-dictionary": 2743958.9227721477,
+        "separate-dictionaries": 2740095.9227721477,
+        "dictionary-lzma": 2801073.9227721477,
+        "histogram-lzma": 2793886.9227721477
+      }
+    },
+    {
+      "field": 177,
+      "band": "z",
+      "baseline": 2499894,
+      "reference": 2499856.6140839793,
+      "components": {
+        "dictionary_bytes": 72060,
+        "histogram_bytes": 146757,
+        "rank_bytes": 2019119,
+        "overlap_and_fits_bytes": 261892,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2576420.4197157277,
+        "tile-12x24": 2483988.969821291,
+        "tile-16x16": 2494838.4036672493,
+        "tile-16x24": 2467382.8080970813,
+        "tile-16x32": 2460382.1996218637,
+        "tile-24x32": 2469897.6482721083,
+        "tile-24x48": 2489056.49882254,
+        "tile-32x32": 2499856.6140839793,
+        "sqrt": 2430509.9455141705,
+        "log": 2471455.584622237,
+        "row-parity": 2606409.8603432337,
+        "column-parity": 2606715.682621508,
+        "checkerboard": 2606902.411411195,
+        "byte-gaps": 2499790.6140839793,
+        "tile-32x48": 2513942.2671438837,
+        "tile-32x64": 2540964.596258616,
+        "tile-48x48": 2579250.2325318833,
+        "tile-64x32": 2642624.000511558,
+        "overlap-mask": 2498745.6140839793,
+        "overlap-mask-planes": 2530661.6140839793,
+        "overlap-lzma": 2518745.6140839793,
+        "previous-dictionary": 2497149.6140839793,
+        "separate-dictionaries": 2496475.6140839793,
+        "dictionary-lzma": 2519305.6140839793,
+        "histogram-lzma": 2521508.6140839793
+      }
+    },
+    {
+      "field": 178,
+      "band": "u",
+      "baseline": 2193736,
+      "reference": 2193698.557589338,
+      "components": {
+        "dictionary_bytes": 52601,
+        "histogram_bytes": 105075,
+        "rank_bytes": 1737683,
+        "overlap_and_fits_bytes": 298311,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2339969.1970832045,
+        "tile-12x24": 2251316.3105750885,
+        "tile-16x16": 2206402.7929229885,
+        "tile-16x24": 2213520.3576083384,
+        "tile-16x32": 2234361.5282478323,
+        "tile-24x32": 2202551.248221465,
+        "tile-24x48": 2259242.4345922535,
+        "tile-32x32": 2193698.557589338,
+        "sqrt": 2144173.465290671,
+        "log": 2167240.150545719,
+        "row-parity": 2272925.3111568633,
+        "column-parity": 2271464.6319652856,
+        "checkerboard": 2273101.22031258,
+        "byte-gaps": 2193612.557589338,
+        "tile-32x48": 2250846.264833139,
+        "tile-32x64": 2311751.393811168,
+        "tile-48x48": 2255791.764105842,
+        "tile-64x32": 2221494.1294315197,
+        "overlap-mask": 2195442.557589338,
+        "overlap-mask-planes": 2238285.557589338,
+        "overlap-lzma": 2216520.557589338,
+        "previous-dictionary": 2191367.557589338,
+        "separate-dictionaries": 2192362.557589338,
+        "dictionary-lzma": 2207418.557589338,
+        "histogram-lzma": 2206352.557589338
+      }
+    },
+    {
+      "field": 178,
+      "band": "g",
+      "baseline": 2200113,
+      "reference": 2200074.222858196,
+      "components": {
+        "dictionary_bytes": 67293,
+        "histogram_bytes": 127507,
+        "rank_bytes": 1753461,
+        "overlap_and_fits_bytes": 251784,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2333605.855773665,
+        "tile-12x24": 2243564.615336979,
+        "tile-16x16": 2189382.772971063,
+        "tile-16x24": 2206018.3156536743,
+        "tile-16x32": 2233434.8511953168,
+        "tile-24x32": 2200074.222858196,
+        "sqrt": 2141186.5414858116,
+        "log": 2172586.4119387437,
+        "row-parity": 2295258.4300875734,
+        "column-parity": 2294678.348309177,
+        "checkerboard": 2295356.867933564,
+        "byte-gaps": 2200757.222858196,
+        "tile-24x48": 2268054.650763047,
+        "tile-32x32": 2188675.468718305,
+        "tile-32x48": 2256653.46271589,
+        "tile-32x64": 2321317.076876249,
+        "tile-48x48": 2257370.883397272,
+        "tile-64x32": 2205681.377812411,
+        "overlap-mask": 2198470.222858196,
+        "overlap-mask-planes": 2238018.222858196,
+        "overlap-lzma": 2229711.222858196,
+        "previous-dictionary": 2195931.222858196,
+        "separate-dictionaries": 2197622.222858196,
+        "dictionary-lzma": 2220082.222858196,
+        "histogram-lzma": 2217512.222858196
+      }
+    },
+    {
+      "field": 178,
+      "band": "r",
+      "baseline": 2623478,
+      "reference": 2623439.32389516,
+      "components": {
+        "dictionary_bytes": 188255,
+        "histogram_bytes": 172423,
+        "rank_bytes": 1997581,
+        "overlap_and_fits_bytes": 265151,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2803804.9278313457,
+        "tile-12x24": 2691617.9559212006,
+        "tile-16x16": 2636264.284787494,
+        "tile-16x24": 2643605.299753228,
+        "tile-16x32": 2664213.3227463216,
+        "tile-24x32": 2623439.32389516,
+        "sqrt": 2541882.325795768,
+        "log": 2595481.0339313312,
+        "row-parity": 2744626.250043736,
+        "column-parity": 2744302.8439703826,
+        "checkerboard": 2744669.4265560284,
+        "byte-gaps": 2623192.32389516,
+        "tile-24x48": 2687076.6318830936,
+        "tile-32x32": 2614640.5381363938,
+        "tile-32x48": 2676439.6898648343,
+        "tile-32x64": 2733191.9112361595,
+        "tile-48x48": 2681721.694378134,
+        "tile-64x32": 2651301.1121637044,
+        "overlap-mask": 2619954.32389516,
+        "overlap-mask-planes": 2650765.32389516,
+        "overlap-lzma": 2647333.32389516,
+        "previous-dictionary": 2606619.32389516,
+        "separate-dictionaries": 2614769.32389516,
+        "dictionary-lzma": 2653737.32389516,
+        "histogram-lzma": 2658481.32389516
+      }
+    },
+    {
+      "field": 178,
+      "band": "i",
+      "baseline": 2920961,
+      "reference": 2920924.806865825,
+      "components": {
+        "dictionary_bytes": 242376,
+        "histogram_bytes": 256567,
+        "rank_bytes": 2131248,
+        "overlap_and_fits_bytes": 290705,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 3063993.002534124,
+        "tile-12x24": 2942362.001752558,
+        "tile-16x16": 2972482.171715321,
+        "tile-16x24": 2932319.3023268064,
+        "tile-16x32": 2920924.806865825,
+        "sqrt": 2806183.0153079615,
+        "log": 2897965.37343723,
+        "row-parity": 3090776.9216323765,
+        "column-parity": 3091723.516784217,
+        "checkerboard": 3091362.2270733947,
+        "byte-gaps": 2914164.806865825,
+        "tile-24x32": 2934696.704935518,
+        "tile-24x48": 2946736.587613415,
+        "tile-32x32": 2971615.0699542314,
+        "tile-32x48": 2977756.9364786763,
+        "tile-32x64": 3002525.9642820135,
+        "tile-48x48": 3053975.505649291,
+        "tile-64x32": 3142108.8997160303,
+        "overlap-mask": 2921767.806865825,
+        "overlap-mask-planes": 2950693.806865825,
+        "overlap-lzma": 2933960.806865825,
+        "previous-dictionary": 2906858.806865825,
+        "separate-dictionaries": 2908196.806865825,
+        "dictionary-lzma": 2968893.806865825,
+        "histogram-lzma": 2966282.806865825
+      }
+    },
+    {
+      "field": 178,
+      "band": "z",
+      "baseline": 2797523,
+      "reference": 2797483.059635871,
+      "components": {
+        "dictionary_bytes": 137748,
+        "histogram_bytes": 180415,
+        "rank_bytes": 2203492,
+        "overlap_and_fits_bytes": 275799,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-8x16": 2802156.467040335,
+        "tile-12x24": 2703426.4520511855,
+        "tile-16x16": 2772359.335055802,
+        "tile-16x24": 2717503.6225256375,
+        "tile-16x32": 2690435.347450211,
+        "tile-24x32": 2737312.263470856,
+        "tile-24x48": 2726074.721621171,
+        "tile-32x32": 2797483.059635871,
+        "sqrt": 2712371.86822704,
+        "log": 2770891.1802463373,
+        "row-parity": 2922880.9318253263,
+        "column-parity": 2922877.2453088723,
+        "checkerboard": 2924086.104332266,
+        "byte-gaps": 2796628.059635871,
+        "tile-32x48": 2782119.990257029,
+        "tile-32x64": 2785852.1079512835,
+        "tile-48x48": 2888816.510774369,
+        "tile-64x32": 3001722.1819589185,
+        "overlap-mask": 2800587.059635871,
+        "overlap-mask-planes": 2833317.059635871,
+        "overlap-lzma": 2807469.059635871,
+        "previous-dictionary": 2795531.059635871,
+        "separate-dictionaries": 2788629.059635871,
+        "dictionary-lzma": 2813012.059635871,
+        "histogram-lzma": 2829813.059635871
+      }
+    }
+  ],
+  "holdout": [
+    {
+      "field": 160,
+      "band": "u",
+      "baseline": 2059024,
+      "reference": 2058987.4364403512,
+      "components": {
+        "dictionary_bytes": 35403,
+        "histogram_bytes": 92741,
+        "rank_bytes": 1654507,
+        "overlap_and_fits_bytes": 276307,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2097719.729966067,
+        "tile-24x32": 2079986.8641228878,
+        "tile-32x32": 2058987.4364403512,
+        "sqrt": 2015353.856793835,
+        "log": 2034228.2623172656,
+        "row-parity": 2129677.5001252024,
+        "column-parity": 2126476.9451848394,
+        "checkerboard": 2129656.765508238,
+        "byte-gaps": 2059765.4364403512,
+        "overlap-mask": 2056926.4364403514,
+        "overlap-mask-planes": 2103729.4364403514,
+        "overlap-lzma": 2088881.4364403514,
+        "previous-dictionary": 2057266.4364403512,
+        "separate-dictionaries": 2058207.4364403512,
+        "dictionary-lzma": 2071533.4364403512,
+        "histogram-lzma": 2070515.4364403512
+      }
+    },
+    {
+      "field": 160,
+      "band": "g",
+      "baseline": 2260260,
+      "reference": 2260221.390873454,
+      "components": {
+        "dictionary_bytes": 65984,
+        "histogram_bytes": 131157,
+        "rank_bytes": 1776517,
+        "overlap_and_fits_bytes": 286534,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2251938.275063012,
+        "tile-16x24": 2259404.7908197874,
+        "tile-24x32": 2260221.390873454,
+        "sqrt": 2198825.2750852713,
+        "log": 2232307.0915131443,
+        "row-parity": 2357972.711347671,
+        "column-parity": 2357892.7103017145,
+        "checkerboard": 2358302.372550889,
+        "byte-gaps": 2261058.390873454,
+        "overlap-mask": 2255101.390873454,
+        "overlap-mask-planes": 2302320.390873454,
+        "overlap-lzma": 2288104.390873454,
+        "previous-dictionary": 2257227.390873454,
+        "separate-dictionaries": 2258338.390873454,
+        "dictionary-lzma": 2280886.390873454,
+        "histogram-lzma": 2277909.390873454
+      }
+    },
+    {
+      "field": 160,
+      "band": "r",
+      "baseline": 2416314,
+      "reference": 2416276.576339019,
+      "components": {
+        "dictionary_bytes": 82684,
+        "histogram_bytes": 156691,
+        "rank_bytes": 1920427,
+        "overlap_and_fits_bytes": 256446,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2411243.7044005776,
+        "tile-24x32": 2416276.576339019,
+        "sqrt": 2344858.202151193,
+        "log": 2388753.8023226084,
+        "row-parity": 2529365.3547188058,
+        "column-parity": 2528269.1506478945,
+        "checkerboard": 2529291.96182142,
+        "byte-gaps": 2417443.576339019,
+        "tile-32x32": 2395623.2431962756,
+        "overlap-mask": 2410451.576339019,
+        "overlap-mask-planes": 2444747.576339019,
+        "overlap-lzma": 2441399.576339019,
+        "previous-dictionary": 2411940.576339019,
+        "separate-dictionaries": 2414220.576339019,
+        "dictionary-lzma": 2440757.576339019,
+        "histogram-lzma": 2440098.576339019
+      }
+    },
+    {
+      "field": 160,
+      "band": "i",
+      "baseline": 2765837,
+      "reference": 2765799.7258613743,
+      "components": {
+        "dictionary_bytes": 187288,
+        "histogram_bytes": 240282,
+        "rank_bytes": 2063875,
+        "overlap_and_fits_bytes": 274326,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2755662.3871870087,
+        "tile-16x32": 2765799.7258613743,
+        "sqrt": 2660096.86611537,
+        "log": 2742239.6763264816,
+        "row-parity": 2925221.0260842666,
+        "column-parity": 2925333.5446593873,
+        "checkerboard": 2925667.5571478307,
+        "byte-gaps": 2759656.7258613743,
+        "tile-24x32": 2732612.1951297065,
+        "tile-32x32": 2733371.1106745214,
+        "overlap-mask": 2763599.7258613743,
+        "overlap-mask-planes": 2792946.7258613743,
+        "overlap-lzma": 2784922.7258613743,
+        "previous-dictionary": 2758199.7258613743,
+        "separate-dictionaries": 2758561.7258613743,
+        "dictionary-lzma": 2811764.7258613743,
+        "histogram-lzma": 2806766.7258613743
+      }
+    },
+    {
+      "field": 160,
+      "band": "z",
+      "baseline": 2676321,
+      "reference": 2676282.4370158473,
+      "components": {
+        "dictionary_bytes": 137007,
+        "histogram_bytes": 163840,
+        "rank_bytes": 2084709,
+        "overlap_and_fits_bytes": 290697,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2653165.101314035,
+        "tile-16x32": 2646836.3606503163,
+        "tile-24x32": 2647821.926131558,
+        "tile-32x32": 2676282.4370158473,
+        "sqrt": 2598322.157736865,
+        "log": 2648575.692344944,
+        "row-parity": 2791673.078329231,
+        "column-parity": 2792415.1241531866,
+        "checkerboard": 2792452.518650843,
+        "byte-gaps": 2672579.4370158473,
+        "overlap-mask": 2677795.4370158473,
+        "overlap-mask-planes": 2710753.4370158473,
+        "overlap-lzma": 2687666.4370158473,
+        "previous-dictionary": 2672188.4370158473,
+        "separate-dictionaries": 2665736.4370158473,
+        "dictionary-lzma": 2690932.4370158473,
+        "histogram-lzma": 2707655.4370158473
+      }
+    },
+    {
+      "field": 161,
+      "band": "u",
+      "baseline": 2130652,
+      "reference": 2130614.664833628,
+      "components": {
+        "dictionary_bytes": 46100,
+        "histogram_bytes": 99874,
+        "rank_bytes": 1696791,
+        "overlap_and_fits_bytes": 287821,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2158798.9982929034,
+        "tile-24x32": 2142087.9181583896,
+        "tile-32x32": 2130614.664833628,
+        "sqrt": 2083470.6166929626,
+        "log": 2104716.959825891,
+        "row-parity": 2206302.128446034,
+        "column-parity": 2204606.9126682472,
+        "checkerboard": 2206245.138676823,
+        "byte-gaps": 2130696.664833628,
+        "overlap-mask": 2131134.664833628,
+        "overlap-mask-planes": 2178122.664833628,
+        "overlap-lzma": 2158518.664833628,
+        "previous-dictionary": 2129041.664833628,
+        "separate-dictionaries": 2129691.664833628,
+        "dictionary-lzma": 2146263.664833628,
+        "histogram-lzma": 2142201.664833628
+      }
+    },
+    {
+      "field": 161,
+      "band": "g",
+      "baseline": 2241217,
+      "reference": 2241179.2051815083,
+      "components": {
+        "dictionary_bytes": 65449,
+        "histogram_bytes": 128625,
+        "rank_bytes": 1762310,
+        "overlap_and_fits_bytes": 284766,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2232560.8787742504,
+        "tile-16x24": 2245137.107674946,
+        "tile-24x32": 2241179.2051815083,
+        "sqrt": 2181440.9946442368,
+        "log": 2213449.9181097765,
+        "row-parity": 2337343.276741422,
+        "column-parity": 2336774.873829838,
+        "checkerboard": 2337426.074622251,
+        "byte-gaps": 2241793.2051815083,
+        "overlap-mask": 2235920.2051815083,
+        "overlap-mask-planes": 2281527.2051815083,
+        "overlap-lzma": 2270570.2051815083,
+        "previous-dictionary": 2236937.2051815083,
+        "separate-dictionaries": 2239422.2051815083,
+        "dictionary-lzma": 2261451.2051815083,
+        "histogram-lzma": 2258519.2051815083
+      }
+    },
+    {
+      "field": 161,
+      "band": "r",
+      "baseline": 2528582,
+      "reference": 2528542.029643824,
+      "components": {
+        "dictionary_bytes": 102009,
+        "histogram_bytes": 172703,
+        "rank_bytes": 1980772,
+        "overlap_and_fits_bytes": 273029,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2534497.1709502395,
+        "tile-24x32": 2528542.029643824,
+        "sqrt": 2450381.030024316,
+        "log": 2501265.733555778,
+        "row-parity": 2652579.351843274,
+        "column-parity": 2650886.6686872584,
+        "checkerboard": 2652601.742257708,
+        "byte-gaps": 2525741.029643824,
+        "tile-32x32": 2526035.090388771,
+        "overlap-mask": 2523978.029643824,
+        "overlap-mask-planes": 2558648.029643824,
+        "overlap-lzma": 2550782.029643824,
+        "previous-dictionary": 2523263.029643824,
+        "separate-dictionaries": 2524238.029643824,
+        "dictionary-lzma": 2555902.029643824,
+        "histogram-lzma": 2557080.029643824
+      }
+    },
+    {
+      "field": 161,
+      "band": "i",
+      "baseline": 2985514,
+      "reference": 2985475.1927320324,
+      "components": {
+        "dictionary_bytes": 267937,
+        "histogram_bytes": 264247,
+        "rank_bytes": 2166733,
+        "overlap_and_fits_bytes": 286529,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2995346.693268824,
+        "tile-16x32": 2985475.1927320324,
+        "sqrt": 2867130.171847246,
+        "log": 2964254.204030286,
+        "row-parity": 3160529.3728976687,
+        "column-parity": 3161273.9778596153,
+        "checkerboard": 3161501.7425606665,
+        "byte-gaps": 2978511.1927320324,
+        "tile-24x32": 2997358.452656731,
+        "tile-32x32": 3035300.9692605324,
+        "overlap-mask": 2985801.1927320324,
+        "overlap-mask-planes": 3015570.1927320324,
+        "overlap-lzma": 2995779.1927320324,
+        "previous-dictionary": 2978975.1927320324,
+        "separate-dictionaries": 2972085.1927320324,
+        "dictionary-lzma": 3034811.1927320324,
+        "histogram-lzma": 3033653.1927320324
+      }
+    },
+    {
+      "field": 161,
+      "band": "z",
+      "baseline": 2594116,
+      "reference": 2594078.8408290735,
+      "components": {
+        "dictionary_bytes": 148426,
+        "histogram_bytes": 148594,
+        "rank_bytes": 2001151,
+        "overlap_and_fits_bytes": 295879,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2611230.3482024483,
+        "tile-16x32": 2612793.7915227413,
+        "tile-24x32": 2590243.8051910913,
+        "tile-32x32": 2594078.8408290735,
+        "sqrt": 2522868.195790069,
+        "log": 2566584.90912163,
+        "row-parity": 2700732.8370029423,
+        "column-parity": 2700673.45805576,
+        "checkerboard": 2701041.053898506,
+        "byte-gaps": 2593890.8408290735,
+        "overlap-mask": 2592258.8408290735,
+        "overlap-mask-planes": 2619983.8408290735,
+        "overlap-lzma": 2612840.8408290735,
+        "previous-dictionary": 2579856.8408290735,
+        "separate-dictionaries": 2586757.8408290735,
+        "dictionary-lzma": 2614989.8408290735,
+        "histogram-lzma": 2623197.8408290735
+      }
+    },
+    {
+      "field": 169,
+      "band": "u",
+      "baseline": 2194460,
+      "reference": 2194422.4819485205,
+      "components": {
+        "dictionary_bytes": 45962,
+        "histogram_bytes": 105313,
+        "rank_bytes": 1740386,
+        "overlap_and_fits_bytes": 302732,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2207094.4598052492,
+        "tile-24x32": 2199128.8742404743,
+        "tile-32x32": 2194422.4819485205,
+        "sqrt": 2144744.3398127225,
+        "log": 2168367.951958211,
+        "row-parity": 2274072.255766892,
+        "column-parity": 2272201.542548597,
+        "checkerboard": 2273867.51633282,
+        "byte-gaps": 2194703.4819485205,
+        "overlap-mask": 2193667.4819485205,
+        "overlap-mask-planes": 2242858.4819485205,
+        "overlap-lzma": 2219243.4819485205,
+        "previous-dictionary": 2192167.4819485205,
+        "separate-dictionaries": 2193326.4819485205,
+        "dictionary-lzma": 2209037.4819485205,
+        "histogram-lzma": 2207410.4819485205
+      }
+    },
+    {
+      "field": 169,
+      "band": "g",
+      "baseline": 2216993,
+      "reference": 2216955.7725187168,
+      "components": {
+        "dictionary_bytes": 67223,
+        "histogram_bytes": 126869,
+        "rank_bytes": 1753107,
+        "overlap_and_fits_bytes": 269728,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2206598.686823299,
+        "tile-16x24": 2220806.266953842,
+        "tile-24x32": 2216955.7725187168,
+        "sqrt": 2157600.0674680034,
+        "log": 2188939.9281754647,
+        "row-parity": 2312176.0482357573,
+        "column-parity": 2311609.2396890996,
+        "checkerboard": 2312036.8389310027,
+        "byte-gaps": 2217696.7725187168,
+        "overlap-mask": 2213296.7725187168,
+        "overlap-mask-planes": 2249386.7725187168,
+        "overlap-lzma": 2239748.7725187168,
+        "previous-dictionary": 2213413.7725187168,
+        "separate-dictionaries": 2214953.7725187168,
+        "dictionary-lzma": 2237741.7725187168,
+        "histogram-lzma": 2233595.7725187168
+      }
+    },
+    {
+      "field": 169,
+      "band": "r",
+      "baseline": 2503650,
+      "reference": 2503610.323886041,
+      "components": {
+        "dictionary_bytes": 134141,
+        "histogram_bytes": 161204,
+        "rank_bytes": 1938984,
+        "overlap_and_fits_bytes": 269252,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2507769.953377076,
+        "tile-24x32": 2503610.323886041,
+        "sqrt": 2429989.136901022,
+        "log": 2476913.757702063,
+        "row-parity": 2618842.6487671165,
+        "column-parity": 2616719.2801238904,
+        "checkerboard": 2620518.0816343916,
+        "byte-gaps": 2502071.323886041,
+        "tile-32x32": 2470565.365324348,
+        "overlap-mask": 2499644.323886041,
+        "overlap-mask-planes": 2531110.323886041,
+        "overlap-lzma": 2536843.323886041,
+        "previous-dictionary": 2490204.323886041,
+        "separate-dictionaries": 2497427.323886041,
+        "dictionary-lzma": 2525634.323886041,
+        "histogram-lzma": 2535151.323886041
+      }
+    },
+    {
+      "field": 169,
+      "band": "i",
+      "baseline": 2914966,
+      "reference": 2914928.5604177304,
+      "components": {
+        "dictionary_bytes": 236308,
+        "histogram_bytes": 252299,
+        "rank_bytes": 2125703,
+        "overlap_and_fits_bytes": 300590,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2925146.9329572376,
+        "tile-16x32": 2914928.5604177304,
+        "sqrt": 2801176.4869352756,
+        "log": 2892037.0929135783,
+        "row-parity": 3084198.388213955,
+        "column-parity": 3084703.069051801,
+        "checkerboard": 3084932.3936374886,
+        "byte-gaps": 2914074.5604177304,
+        "tile-24x32": 2934344.315185596,
+        "tile-32x32": 2974486.5644069714,
+        "overlap-mask": 2916020.5604177304,
+        "overlap-mask-planes": 2945755.5604177304,
+        "overlap-lzma": 2927111.5604177304,
+        "previous-dictionary": 2901071.5604177304,
+        "separate-dictionaries": 2905894.5604177304,
+        "dictionary-lzma": 2967061.5604177304,
+        "histogram-lzma": 2960498.5604177304
+      }
+    },
+    {
+      "field": 169,
+      "band": "z",
+      "baseline": 2403129,
+      "reference": 2403090.6904171477,
+      "components": {
+        "dictionary_bytes": 72243,
+        "histogram_bytes": 135007,
+        "rank_bytes": 1925474,
+        "overlap_and_fits_bytes": 270338,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2431429.1929622293,
+        "tile-16x32": 2439406.6687071873,
+        "tile-24x32": 2407508.2164105563,
+        "tile-32x32": 2403090.6904171477,
+        "sqrt": 2340692.8418889297,
+        "log": 2376494.8459546575,
+        "row-parity": 2502135.643807223,
+        "column-parity": 2502092.2021252904,
+        "checkerboard": 2502374.5533606876,
+        "byte-gaps": 2401773.6904171477,
+        "overlap-mask": 2403476.6904171477,
+        "overlap-mask-planes": 2435097.6904171477,
+        "overlap-lzma": 2429761.6904171477,
+        "previous-dictionary": 2399197.6904171477,
+        "separate-dictionaries": 2400723.6904171477,
+        "dictionary-lzma": 2423528.6904171477,
+        "histogram-lzma": 2425048.6904171477
+      }
+    },
+    {
+      "field": 170,
+      "band": "u",
+      "baseline": 2203344,
+      "reference": 2203305.095150008,
+      "components": {
+        "dictionary_bytes": 51221,
+        "histogram_bytes": 105044,
+        "rank_bytes": 1739393,
+        "overlap_and_fits_bytes": 307618,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2220983.1687658373,
+        "tile-24x32": 2210469.472083962,
+        "tile-32x32": 2203305.095150008,
+        "sqrt": 2153892.1126091303,
+        "log": 2176962.6965175197,
+        "row-parity": 2282250.0799745573,
+        "column-parity": 2280688.6623361665,
+        "checkerboard": 2282487.1263992814,
+        "byte-gaps": 2203038.095150008,
+        "overlap-mask": 2205758.095150008,
+        "overlap-mask-planes": 2252807.095150008,
+        "overlap-lzma": 2226040.095150008,
+        "previous-dictionary": 2201547.095150008,
+        "separate-dictionaries": 2201833.095150008,
+        "dictionary-lzma": 2215713.095150008,
+        "histogram-lzma": 2216094.095150008
+      }
+    },
+    {
+      "field": 170,
+      "band": "g",
+      "baseline": 2168028,
+      "reference": 2167988.146721468,
+      "components": {
+        "dictionary_bytes": 62496,
+        "histogram_bytes": 121620,
+        "rank_bytes": 1727592,
+        "overlap_and_fits_bytes": 256251,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2155146.7014880744,
+        "tile-16x24": 2176884.055274306,
+        "tile-24x32": 2167988.146721468,
+        "sqrt": 2111488.388717193,
+        "log": 2140649.1844501887,
+        "row-parity": 2259318.8753430154,
+        "column-parity": 2258488.9325712835,
+        "checkerboard": 2259191.498361928,
+        "byte-gaps": 2168503.146721468,
+        "overlap-mask": 2165346.146721468,
+        "overlap-mask-planes": 2200772.146721468,
+        "overlap-lzma": 2196122.146721468,
+        "previous-dictionary": 2164405.146721468,
+        "separate-dictionaries": 2166042.146721468,
+        "dictionary-lzma": 2186185.146721468,
+        "histogram-lzma": 2184441.146721468
+      }
+    },
+    {
+      "field": 170,
+      "band": "r",
+      "baseline": 2499220,
+      "reference": 2499180.7650024686,
+      "components": {
+        "dictionary_bytes": 135096,
+        "histogram_bytes": 161877,
+        "rank_bytes": 1939529,
+        "overlap_and_fits_bytes": 262650,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2502655.464948708,
+        "tile-24x32": 2499180.7650024686,
+        "sqrt": 2425506.2181686535,
+        "log": 2472437.11969704,
+        "row-parity": 2614818.5003544223,
+        "column-parity": 2610743.263324458,
+        "checkerboard": 2614734.5989099797,
+        "byte-gaps": 2497494.7650024686,
+        "tile-32x32": 2465943.446173448,
+        "overlap-mask": 2495096.7650024686,
+        "overlap-mask-planes": 2526369.7650024686,
+        "overlap-lzma": 2527575.7650024686,
+        "previous-dictionary": 2483923.7650024686,
+        "separate-dictionaries": 2492360.7650024686,
+        "dictionary-lzma": 2518337.7650024686,
+        "histogram-lzma": 2530272.7650024686
+      }
+    },
+    {
+      "field": 170,
+      "band": "i",
+      "baseline": 2692337,
+      "reference": 2692298.1509197867,
+      "components": {
+        "dictionary_bytes": 163877,
+        "histogram_bytes": 231457,
+        "rank_bytes": 2034525,
+        "overlap_and_fits_bytes": 262410,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2689045.5205286257,
+        "tile-16x32": 2692298.1509197867,
+        "sqrt": 2590253.188120525,
+        "log": 2667461.173103953,
+        "row-parity": 2846194.536219583,
+        "column-parity": 2846363.720691772,
+        "checkerboard": 2846656.58059535,
+        "byte-gaps": 2689366.1509197867,
+        "tile-24x32": 2677164.4791953135,
+        "tile-32x32": 2691914.814423923,
+        "overlap-mask": 2693719.1509197867,
+        "overlap-mask-planes": 2725563.1509197867,
+        "overlap-lzma": 2717213.1509197867,
+        "previous-dictionary": 2687957.1509197867,
+        "separate-dictionaries": 2686616.1509197867,
+        "dictionary-lzma": 2740054.1509197867,
+        "histogram-lzma": 2731774.1509197867
+      }
+    },
+    {
+      "field": 170,
+      "band": "z",
+      "baseline": 2387445,
+      "reference": 2387408.1729270895,
+      "components": {
+        "dictionary_bytes": 71802,
+        "histogram_bytes": 133995,
+        "rank_bytes": 1920739,
+        "overlap_and_fits_bytes": 260843,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2412666.605292481,
+        "tile-16x32": 2420356.08602961,
+        "tile-24x32": 2391376.143321505,
+        "tile-32x32": 2387408.1729270895,
+        "sqrt": 2325571.2333597494,
+        "log": 2360474.7920002714,
+        "row-parity": 2485242.053909221,
+        "column-parity": 2484881.395311686,
+        "checkerboard": 2485531.540971157,
+        "byte-gaps": 2386212.1729270895,
+        "overlap-mask": 2385290.1729270895,
+        "overlap-mask-planes": 2418181.1729270895,
+        "overlap-lzma": 2414774.1729270895,
+        "previous-dictionary": 2381637.1729270895,
+        "separate-dictionaries": 2384603.1729270895,
+        "dictionary-lzma": 2405075.1729270895,
+        "histogram-lzma": 2407802.1729270895
+      }
+    },
+    {
+      "field": 198,
+      "band": "u",
+      "baseline": 2292139,
+      "reference": 2292101.451693114,
+      "components": {
+        "dictionary_bytes": 56540,
+        "histogram_bytes": 115791,
+        "rank_bytes": 1805910,
+        "overlap_and_fits_bytes": 313831,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2287580.709824457,
+        "tile-24x32": 2286693.2603835603,
+        "tile-32x32": 2292101.451693114,
+        "sqrt": 2237126.3594932477,
+        "log": 2264326.395955601,
+        "row-parity": 2378649.313909111,
+        "column-parity": 2378090.2770318864,
+        "checkerboard": 2379096.343466107,
+        "byte-gaps": 2292015.451693114,
+        "overlap-mask": 2295227.451693114,
+        "overlap-mask-planes": 2336022.451693114,
+        "overlap-lzma": 2307059.451693114,
+        "previous-dictionary": 2289830.451693114,
+        "separate-dictionaries": 2290503.451693114,
+        "dictionary-lzma": 2307322.451693114,
+        "histogram-lzma": 2306167.451693114
+      }
+    },
+    {
+      "field": 198,
+      "band": "g",
+      "baseline": 2208174,
+      "reference": 2208133.652944004,
+      "components": {
+        "dictionary_bytes": 67883,
+        "histogram_bytes": 129085,
+        "rank_bytes": 1767568,
+        "overlap_and_fits_bytes": 243569,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2202328.2895473237,
+        "tile-16x24": 2204119.787079023,
+        "tile-24x32": 2208133.652944004,
+        "sqrt": 2147932.023507937,
+        "log": 2180390.8625966404,
+        "row-parity": 2304303.754250614,
+        "column-parity": 2304120.6330261626,
+        "checkerboard": 2304419.635076667,
+        "byte-gaps": 2209316.652944004,
+        "overlap-mask": 2209148.652944004,
+        "overlap-mask-planes": 2243979.652944004,
+        "overlap-lzma": 2230389.652944004,
+        "previous-dictionary": 2205348.652944004,
+        "separate-dictionaries": 2205518.652944004,
+        "dictionary-lzma": 2224075.652944004,
+        "histogram-lzma": 2226153.652944004
+      }
+    },
+    {
+      "field": 198,
+      "band": "r",
+      "baseline": 2675684,
+      "reference": 2675646.464529005,
+      "components": {
+        "dictionary_bytes": 122332,
+        "histogram_bytes": 190990,
+        "rank_bytes": 2057238,
+        "overlap_and_fits_bytes": 305057,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2683638.6829384556,
+        "tile-24x32": 2675646.464529005,
+        "sqrt": 2588929.893990969,
+        "log": 2648521.3317440366,
+        "row-parity": 2807870.231763141,
+        "column-parity": 2808396.6511113225,
+        "checkerboard": 2808532.9773360807,
+        "byte-gaps": 2673697.464529005,
+        "tile-32x32": 2692396.4967756867,
+        "overlap-mask": 2674607.464529005,
+        "overlap-mask-planes": 2707084.464529005,
+        "overlap-lzma": 2693238.464529005,
+        "previous-dictionary": 2670252.464529005,
+        "separate-dictionaries": 2669533.464529005,
+        "dictionary-lzma": 2703275.464529005,
+        "histogram-lzma": 2708221.464529005
+      }
+    },
+    {
+      "field": 198,
+      "band": "i",
+      "baseline": 2939016,
+      "reference": 2938979.661161595,
+      "components": {
+        "dictionary_bytes": 264096,
+        "histogram_bytes": 256420,
+        "rank_bytes": 2130032,
+        "overlap_and_fits_bytes": 288403,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2916755.376031638,
+        "tile-16x32": 2938979.661161595,
+        "sqrt": 2825015.6804866316,
+        "log": 2916653.4785650345,
+        "row-parity": 3110529.3458917993,
+        "column-parity": 3109655.7232860317,
+        "checkerboard": 3110449.1399885244,
+        "byte-gaps": 2930644.661161595,
+        "tile-24x32": 2880512.8614368653,
+        "tile-32x32": 2857744.975089146,
+        "overlap-mask": 2937114.661161595,
+        "overlap-mask-planes": 2964580.661161595,
+        "overlap-lzma": 2954353.661161595,
+        "previous-dictionary": 2921405.661161595,
+        "separate-dictionaries": 2928701.661161595,
+        "dictionary-lzma": 2989464.661161595,
+        "histogram-lzma": 2986228.661161595
+      }
+    },
+    {
+      "field": 198,
+      "band": "z",
+      "baseline": 2564580,
+      "reference": 2564541.666156401,
+      "components": {
+        "dictionary_bytes": 123689,
+        "histogram_bytes": 154052,
+        "rank_bytes": 2011634,
+        "overlap_and_fits_bytes": 275138,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2568809.6724216538,
+        "tile-16x32": 2562980.745239402,
+        "tile-24x32": 2550082.765926318,
+        "tile-32x32": 2564541.666156401,
+        "sqrt": 2492416.7890788703,
+        "log": 2537834.840450949,
+        "row-parity": 2674895.808815712,
+        "column-parity": 2675517.750029986,
+        "checkerboard": 2675304.9233864015,
+        "byte-gaps": 2560158.666156401,
+        "overlap-mask": 2565723.666156401,
+        "overlap-mask-planes": 2598416.666156401,
+        "overlap-lzma": 2580412.666156401,
+        "previous-dictionary": 2560791.666156401,
+        "separate-dictionaries": 2555352.666156401,
+        "dictionary-lzma": 2578921.666156401,
+        "histogram-lzma": 2593926.666156401
+      }
+    },
+    {
+      "field": 199,
+      "band": "u",
+      "baseline": 2190522,
+      "reference": 2190482.8411866985,
+      "components": {
+        "dictionary_bytes": 46098,
+        "histogram_bytes": 105708,
+        "rank_bytes": 1739901,
+        "overlap_and_fits_bytes": 298747,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2219362.068765996,
+        "tile-24x32": 2207372.747585095,
+        "tile-32x32": 2190482.8411866985,
+        "sqrt": 2140934.771252746,
+        "log": 2164205.7574580326,
+        "row-parity": 2269634.382584694,
+        "column-parity": 2267114.6884277733,
+        "checkerboard": 2269727.207349099,
+        "byte-gaps": 2190193.8411866985,
+        "overlap-mask": 2188275.8411866985,
+        "overlap-mask-planes": 2234555.8411866985,
+        "overlap-lzma": 2211172.8411866985,
+        "previous-dictionary": 2188494.8411866985,
+        "separate-dictionaries": 2189518.8411866985,
+        "dictionary-lzma": 2204617.8411866985,
+        "histogram-lzma": 2203063.8411866985
+      }
+    },
+    {
+      "field": 199,
+      "band": "g",
+      "baseline": 2086482,
+      "reference": 2086445.4506303892,
+      "components": {
+        "dictionary_bytes": 58349,
+        "histogram_bytes": 116004,
+        "rank_bytes": 1692139,
+        "overlap_and_fits_bytes": 219924,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2086082.0031131369,
+        "tile-16x24": 2098763.924985154,
+        "tile-24x32": 2086445.4506303892,
+        "sqrt": 2033092.9955034044,
+        "log": 2060261.710686625,
+        "row-parity": 2173549.3751362506,
+        "column-parity": 2172624.58630775,
+        "checkerboard": 2173469.6618175274,
+        "byte-gaps": 2087689.4506303892,
+        "overlap-mask": 2085855.4506303892,
+        "overlap-mask-planes": 2117087.450630389,
+        "overlap-lzma": 2116402.450630389,
+        "previous-dictionary": 2082825.4506303892,
+        "separate-dictionaries": 2084824.4506303892,
+        "dictionary-lzma": 2102069.450630389,
+        "histogram-lzma": 2102998.450630389
+      }
+    },
+    {
+      "field": 199,
+      "band": "r",
+      "baseline": 2595363,
+      "reference": 2595326.384540196,
+      "components": {
+        "dictionary_bytes": 110353,
+        "histogram_bytes": 183957,
+        "rank_bytes": 2029035,
+        "overlap_and_fits_bytes": 271952,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2602629.1894423063,
+        "tile-24x32": 2595326.384540196,
+        "sqrt": 2512185.688521095,
+        "log": 2567726.777243478,
+        "row-parity": 2725510.0521338247,
+        "column-parity": 2725310.767520018,
+        "checkerboard": 2725008.825591023,
+        "byte-gaps": 2591951.384540196,
+        "tile-32x32": 2610240.188858168,
+        "overlap-mask": 2591476.384540196,
+        "overlap-mask-planes": 2625853.384540196,
+        "overlap-lzma": 2614891.384540196,
+        "previous-dictionary": 2590389.384540196,
+        "separate-dictionaries": 2590001.384540196,
+        "dictionary-lzma": 2623058.384540196,
+        "histogram-lzma": 2624462.384540196
+      }
+    },
+    {
+      "field": 199,
+      "band": "i",
+      "baseline": 2867361,
+      "reference": 2867324.689329777,
+      "components": {
+        "dictionary_bytes": 251436,
+        "histogram_bytes": 246171,
+        "rank_bytes": 2096316,
+        "overlap_and_fits_bytes": 273373,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2837786.535874409,
+        "tile-16x32": 2867324.689329777,
+        "sqrt": 2758518.89019803,
+        "log": 2845128.490201689,
+        "row-parity": 3032093.3550196337,
+        "column-parity": 3031014.7303942936,
+        "checkerboard": 3032361.4073652066,
+        "byte-gaps": 2862622.689329777,
+        "tile-24x32": 2792081.2454201966,
+        "tile-32x32": 2753248.4539322658,
+        "overlap-mask": 2865365.689329777,
+        "overlap-mask-planes": 2890947.689329777,
+        "overlap-lzma": 2887496.689329777,
+        "previous-dictionary": 2848528.689329777,
+        "separate-dictionaries": 2857646.689329777,
+        "dictionary-lzma": 2912077.689329777,
+        "histogram-lzma": 2913642.689329777
+      }
+    },
+    {
+      "field": 199,
+      "band": "z",
+      "baseline": 2590563,
+      "reference": 2590523.7100206334,
+      "components": {
+        "dictionary_bytes": 127808,
+        "histogram_bytes": 159366,
+        "rank_bytes": 2038193,
+        "overlap_and_fits_bytes": 265128,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2585522.1743950862,
+        "tile-16x32": 2579171.1708471803,
+        "tile-24x32": 2571927.599973577,
+        "tile-32x32": 2590523.7100206334,
+        "sqrt": 2515815.5165129276,
+        "log": 2563501.0766255595,
+        "row-parity": 2701953.9575992217,
+        "column-parity": 2702452.397039215,
+        "checkerboard": 2702475.3019074327,
+        "byte-gaps": 2587017.7100206334,
+        "overlap-mask": 2591714.7100206334,
+        "overlap-mask-planes": 2616257.7100206334,
+        "overlap-lzma": 2605440.7100206334,
+        "previous-dictionary": 2571840.7100206334,
+        "separate-dictionaries": 2581443.7100206334,
+        "dictionary-lzma": 2605008.7100206334,
+        "histogram-lzma": 2619954.7100206334
+      }
+    },
+    {
+      "field": 209,
+      "band": "u",
+      "baseline": 2312719,
+      "reference": 2312680.208297267,
+      "components": {
+        "dictionary_bytes": 52612,
+        "histogram_bytes": 119776,
+        "rank_bytes": 1818125,
+        "overlap_and_fits_bytes": 322138,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2316508.6167402556,
+        "tile-24x32": 2313874.732785522,
+        "tile-32x32": 2312680.208297267,
+        "sqrt": 2256697.8332239,
+        "log": 2286021.9523753347,
+        "row-parity": 2401725.1000803364,
+        "column-parity": 2400017.536307467,
+        "checkerboard": 2401961.9391457466,
+        "byte-gaps": 2312367.208297267,
+        "overlap-mask": 2312013.208297267,
+        "overlap-mask-planes": 2353508.208297267,
+        "overlap-lzma": 2329247.208297267,
+        "previous-dictionary": 2310046.208297267,
+        "separate-dictionaries": 2311649.208297267,
+        "dictionary-lzma": 2330233.208297267,
+        "histogram-lzma": 2328993.208297267
+      }
+    },
+    {
+      "field": 209,
+      "band": "g",
+      "baseline": 2268941,
+      "reference": 2268903.1034712605,
+      "components": {
+        "dictionary_bytes": 73603,
+        "histogram_bytes": 136197,
+        "rank_bytes": 1805686,
+        "overlap_and_fits_bytes": 253388,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2269704.307671045,
+        "tile-16x24": 2256578.9040101813,
+        "tile-24x32": 2268903.1034712605,
+        "sqrt": 2205248.5628496404,
+        "log": 2240682.717454487,
+        "row-parity": 2369268.863728785,
+        "column-parity": 2369318.0363851106,
+        "checkerboard": 2369564.8703733375,
+        "byte-gaps": 2270016.1034712605,
+        "overlap-mask": 2264427.1034712605,
+        "overlap-mask-planes": 2299148.1034712605,
+        "overlap-lzma": 2280588.1034712605,
+        "previous-dictionary": 2264406.1034712605,
+        "separate-dictionaries": 2266109.1034712605,
+        "dictionary-lzma": 2283997.1034712605,
+        "histogram-lzma": 2287047.1034712605
+      }
+    },
+    {
+      "field": 209,
+      "band": "r",
+      "baseline": 2629173,
+      "reference": 2629134.6165168397,
+      "components": {
+        "dictionary_bytes": 183725,
+        "histogram_bytes": 172328,
+        "rank_bytes": 1988930,
+        "overlap_and_fits_bytes": 284123,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2650345.4782573753,
+        "tile-24x32": 2629134.6165168397,
+        "sqrt": 2547909.2484826795,
+        "log": 2601614.291935018,
+        "row-parity": 2750245.014441465,
+        "column-parity": 2749663.6571158757,
+        "checkerboard": 2750554.7875941144,
+        "byte-gaps": 2628246.6165168397,
+        "tile-32x32": 2612302.7551357206,
+        "overlap-mask": 2627829.6165168397,
+        "overlap-mask-planes": 2656344.6165168397,
+        "overlap-lzma": 2654276.6165168397,
+        "previous-dictionary": 2617117.6165168397,
+        "separate-dictionaries": 2621567.6165168397,
+        "dictionary-lzma": 2660630.6165168397,
+        "histogram-lzma": 2664723.6165168397
+      }
+    },
+    {
+      "field": 209,
+      "band": "i",
+      "baseline": 2925209,
+      "reference": 2925169.9331183066,
+      "components": {
+        "dictionary_bytes": 267306,
+        "histogram_bytes": 253272,
+        "rank_bytes": 2118621,
+        "overlap_and_fits_bytes": 285942,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2901815.5074154753,
+        "tile-16x32": 2925169.9331183066,
+        "sqrt": 2813066.0521250656,
+        "log": 2903144.9699331555,
+        "row-parity": 3093939.749447067,
+        "column-parity": 3092919.402503856,
+        "checkerboard": 3093833.0468143225,
+        "byte-gaps": 2914428.9331183066,
+        "tile-24x32": 2855515.454604361,
+        "tile-32x32": 2827133.8170094783,
+        "overlap-mask": 2924474.9331183066,
+        "overlap-mask-planes": 2950481.9331183066,
+        "overlap-lzma": 2943256.9331183066,
+        "previous-dictionary": 2902338.9331183066,
+        "separate-dictionaries": 2913456.9331183066,
+        "dictionary-lzma": 2965960.9331183066,
+        "histogram-lzma": 2970994.9331183066
+      }
+    },
+    {
+      "field": 209,
+      "band": "z",
+      "baseline": 3140979,
+      "reference": 3140939.8324225033,
+      "components": {
+        "dictionary_bytes": 149361,
+        "histogram_bytes": 227880,
+        "rank_bytes": 2429193,
+        "overlap_and_fits_bytes": 334477,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 3017532.9810930085,
+        "tile-16x32": 2975120.209579346,
+        "tile-24x32": 3059751.566025899,
+        "tile-32x32": 3140939.8324225033,
+        "sqrt": 3037346.8032113994,
+        "log": 3120571.870474622,
+        "row-parity": 3291321.1834817254,
+        "column-parity": 3293214.1090151086,
+        "checkerboard": 3293643.557701261,
+        "byte-gaps": 3137281.8324225033,
+        "overlap-mask": 3147579.8324225033,
+        "overlap-mask-planes": 3177420.8324225033,
+        "overlap-lzma": 3139063.8324225033,
+        "previous-dictionary": 3119768.8324225033,
+        "separate-dictionaries": 3129454.8324225033,
+        "dictionary-lzma": 3160699.8324225033,
+        "histogram-lzma": 3185180.8324225033
+      }
+    },
+    {
+      "field": 210,
+      "band": "u",
+      "baseline": 2295738,
+      "reference": 2295699.7842285736,
+      "components": {
+        "dictionary_bytes": 58836,
+        "histogram_bytes": 121225,
+        "rank_bytes": 1808414,
+        "overlap_and_fits_bytes": 307196,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2321454.9497798425,
+        "tile-24x32": 2308460.89110976,
+        "tile-32x32": 2295699.7842285736,
+        "sqrt": 2239615.828358161,
+        "log": 2269865.9548625145,
+        "row-parity": 2385214.189530921,
+        "column-parity": 2382572.364322177,
+        "checkerboard": 2385337.8708016034,
+        "byte-gaps": 2294893.7842285736,
+        "overlap-mask": 2296307.7842285736,
+        "overlap-mask-planes": 2337131.7842285736,
+        "overlap-lzma": 2315284.7842285736,
+        "previous-dictionary": 2293257.7842285736,
+        "separate-dictionaries": 2294433.7842285736,
+        "dictionary-lzma": 2310204.7842285736,
+        "histogram-lzma": 2313935.7842285736
+      }
+    },
+    {
+      "field": 210,
+      "band": "g",
+      "baseline": 2279652,
+      "reference": 2279612.3222055836,
+      "components": {
+        "dictionary_bytes": 75172,
+        "histogram_bytes": 137087,
+        "rank_bytes": 1812508,
+        "overlap_and_fits_bytes": 254816,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2281506.6018410604,
+        "tile-16x24": 2265750.6150340033,
+        "tile-24x32": 2279612.3222055836,
+        "sqrt": 2215169.2391070398,
+        "log": 2251437.1997944294,
+        "row-parity": 2380884.0314889564,
+        "column-parity": 2381114.5664045834,
+        "checkerboard": 2381282.1816309895,
+        "byte-gaps": 2280138.3222055836,
+        "overlap-mask": 2279458.3222055836,
+        "overlap-mask-planes": 2317534.3222055836,
+        "overlap-lzma": 2293677.3222055836,
+        "previous-dictionary": 2276728.3222055836,
+        "separate-dictionaries": 2276658.3222055836,
+        "dictionary-lzma": 2295353.3222055836,
+        "histogram-lzma": 2298798.3222055836
+      }
+    },
+    {
+      "field": 210,
+      "band": "r",
+      "baseline": 2560911,
+      "reference": 2560872.564657646,
+      "components": {
+        "dictionary_bytes": 153954,
+        "histogram_bytes": 170775,
+        "rank_bytes": 1966582,
+        "overlap_and_fits_bytes": 269533,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x16": 2577661.898023081,
+        "tile-24x32": 2560872.564657646,
+        "sqrt": 2481529.704512977,
+        "log": 2534067.64221163,
+        "row-parity": 2681252.1778850565,
+        "column-parity": 2680680.202610614,
+        "checkerboard": 2681311.659345391,
+        "byte-gaps": 2555652.564657646,
+        "tile-32x32": 2536779.7181173055,
+        "overlap-mask": 2560066.564657646,
+        "overlap-mask-planes": 2587939.564657646,
+        "overlap-lzma": 2586036.564657646,
+        "previous-dictionary": 2543638.564657646,
+        "separate-dictionaries": 2551596.564657646,
+        "dictionary-lzma": 2584751.564657646,
+        "histogram-lzma": 2594806.564657646
+      }
+    },
+    {
+      "field": 210,
+      "band": "i",
+      "baseline": 3122816,
+      "reference": 3122777.198012966,
+      "components": {
+        "dictionary_bytes": 301516,
+        "histogram_bytes": 285335,
+        "rank_bytes": 2239429,
+        "overlap_and_fits_bytes": 296468,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 3130530.8540619565,
+        "tile-16x32": 3122777.198012966,
+        "sqrt": 2995485.3568943352,
+        "log": 3105082.408974193,
+        "row-parity": 3309061.2934875363,
+        "column-parity": 3309063.0509341788,
+        "checkerboard": 3309716.4521542205,
+        "byte-gaps": 3111706.198012966,
+        "tile-24x32": 3127463.841846799,
+        "tile-32x32": 3156937.9940911615,
+        "overlap-mask": 3122159.198012966,
+        "overlap-mask-planes": 3151426.198012966,
+        "overlap-lzma": 3130870.198012966,
+        "previous-dictionary": 3107310.198012966,
+        "separate-dictionaries": 3110964.198012966,
+        "dictionary-lzma": 3172430.198012966,
+        "histogram-lzma": 3173887.198012966
+      }
+    },
+    {
+      "field": 210,
+      "band": "z",
+      "baseline": 2699299,
+      "reference": 2699261.1796063203,
+      "components": {
+        "dictionary_bytes": 134944,
+        "histogram_bytes": 163802,
+        "rank_bytes": 2092402,
+        "overlap_and_fits_bytes": 308084,
+        "framing_bytes": 29
+      },
+      "candidates": {
+        "tile-16x24": 2677094.335501449,
+        "tile-16x32": 2671543.5906328503,
+        "tile-24x32": 2674517.9688342446,
+        "tile-32x32": 2699261.1796063203,
+        "sqrt": 2621735.621350956,
+        "log": 2671853.0786659745,
+        "row-parity": 2815008.897790095,
+        "column-parity": 2814828.7960569803,
+        "checkerboard": 2815662.9223890775,
+        "byte-gaps": 2698997.1796063203,
+        "overlap-mask": 2705031.1796063203,
+        "overlap-mask-planes": 2736396.1796063203,
+        "overlap-lzma": 2713654.1796063203,
+        "previous-dictionary": 2685607.1796063203,
+        "separate-dictionaries": 2691796.1796063203,
+        "dictionary-lzma": 2713998.1796063203,
+        "histogram-lzma": 2728324.1796063203
+      }
+    }
+  ],
+  "ranked": [
+    {
+      "name": "sqrt",
+      "bytes": 97070962,
+      "saved": 3015768,
+      "fraction": 0.030131548256832702,
+      "block_interval": [
+        0.029359800999883886,
+        0.03094351060806972
+      ],
+      "frames_improved": 40,
+      "signed_savings": 3015768
+    },
+    {
+      "name": "development-winner",
+      "bytes": 97070962,
+      "saved": 3015768,
+      "fraction": 0.030131548256832702,
+      "block_interval": [
+        0.029359800999883886,
+        0.03094351060806972
+      ],
+      "frames_improved": 40,
+      "signed_savings": 3015768
+    },
+    {
+      "name": "log",
+      "bytes": 99051535,
+      "saved": 1035195,
+      "fraction": 0.010342977278190701,
+      "block_interval": [
+        0.009802308028989244,
+        0.010745158424325578
+      ],
+      "frames_improved": 40,
+      "signed_savings": 1035195
+    },
+    {
+      "name": "tile-fit",
+      "bytes": 99487126,
+      "saved": 599604,
+      "fraction": 0.005990844144302701,
+      "block_interval": [
+        0.004302891260025593,
+        0.0075996153566774615
+      ],
+      "frames_improved": 24,
+      "signed_savings": 520874
+    },
+    {
+      "name": "previous-dictionary",
+      "bytes": 99771877,
+      "saved": 314853,
+      "fraction": 0.003145801646232223,
+      "block_interval": [
+        0.002399200391136271,
+        0.004005797149171596
+      ],
+      "frames_improved": 40,
+      "signed_savings": 314853
+    },
+    {
+      "name": "separate-dictionaries",
+      "bytes": 99873300,
+      "saved": 213430,
+      "fraction": 0.002132450525659096,
+      "block_interval": [
+        0.0017904973934149743,
+        0.0024407882702230316
+      ],
+      "frames_improved": 40,
+      "signed_savings": 213430
+    },
+    {
+      "name": "byte-gaps",
+      "bytes": 99997554,
+      "saved": 89176,
+      "fraction": 0.0008909872467608843,
+      "block_interval": [
+        0.0005739817098295923,
+        0.0011627598156717385
+      ],
+      "frames_improved": 28,
+      "signed_savings": 80095
+    },
+    {
+      "name": "overlap-mask",
+      "bytes": 100022426,
+      "saved": 64304,
+      "fraction": 0.0006424827746895118,
+      "block_interval": [
+        0.000394787262626359,
+        0.0009300246773713373
+      ],
+      "frames_improved": 26,
+      "signed_savings": 37061
+    },
+    {
+      "name": "overlap-lzma",
+      "bytes": 100084854,
+      "saved": 1876,
+      "fraction": 1.874374355121803e-05,
+      "block_interval": [
+        0.0,
+        5.444827930086552e-05
+      ],
+      "frames_improved": 1,
+      "signed_savings": -815511
+    },
+    {
+      "name": "checkerboard",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -4655030
+    },
+    {
+      "name": "column-parity",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -4615582
+    },
+    {
+      "name": "dictionary-lzma",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -980611
+    },
+    {
+      "name": "histogram-lzma",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -1095996
+    },
+    {
+      "name": "overlap-mask-planes",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -1353167
+    },
+    {
+      "name": "row-parity",
+      "bytes": 100086730,
+      "saved": 0,
+      "fraction": 0.0,
+      "block_interval": [
+        0.0,
+        0.0
+      ],
+      "frames_improved": 0,
+      "signed_savings": -4642353
+    }
+  ]
+}

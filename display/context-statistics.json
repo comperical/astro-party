@@ -1,0 +1,45 @@
+{
+  "baseline_bytes": 100086730,
+  "ranked": [
+    {
+      "name": "left-above",
+      "model_bytes": 1468,
+      "signed_savings": 46989,
+      "retained_savings": 51641,
+      "frames": 40,
+      "fraction": 0.0005159625057187901
+    },
+    {
+      "name": "left",
+      "model_bytes": 1507,
+      "signed_savings": -17383,
+      "retained_savings": 29831,
+      "frames": 40,
+      "fraction": 0.00029805149993410716
+    },
+    {
+      "name": "above",
+      "model_bytes": 1496,
+      "signed_savings": -10159,
+      "retained_savings": 29095,
+      "frames": 40,
+      "fraction": 0.0002906978777306442
+    },
+    {
+      "name": "g-band",
+      "model_bytes": 1038,
+      "signed_savings": -8186,
+      "retained_savings": 0,
+      "frames": 32,
+      "fraction": 0.0
+    },
+    {
+      "name": "g-band-gradient",
+      "model_bytes": 869,
+      "signed_savings": -1598,
+      "retained_savings": 0,
+      "frames": 32,
+      "fraction": 0.0
+    }
+  ]
+}

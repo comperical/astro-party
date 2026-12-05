@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>M101 · The Pinwheel Galaxy</title>
+<style>
+:root{color-scheme:dark;--ink:#f5efe3;--muted:#b7c6d1;--line:#364250;--accent:#9fd9cb;--panel:#18212c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#273943,transparent 52%),#10161f;color:var(--ink);font:16px/1.58 system-ui,sans-serif}main{width:min(1120px,92%);margin:auto;padding:48px 0}h1,h2,h3,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.06}h1{font-size:clamp(48px,9vw,104px);letter-spacing:-.06em;margin:16px 0}h2{font-size:clamp(32px,5vw,51px);letter-spacing:-.04em;margin-bottom:12px}a{color:var(--accent)}.muted,figcaption{color:var(--muted)}p{max-width:72ch}section{margin-top:44px}.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:24px;align-items:start}.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden}.card img{width:100%;height:auto;display:block;aspect-ratio:1;background:#090e15}.card figcaption{padding:12px 16px}.hero-image{position:relative}.hero-image img{border-radius:12px 12px 0 0}.orientation{position:absolute;top:14px;left:16px;color:#fff;font-size:12px;background:#0b131cbb;border-radius:6px;padding:5px 8px}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.chart{margin-top:16px;padding:clamp(12px,3vw,22px)}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;margin-top:10px}th,td{padding:8px;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}.gain{color:var(--accent)}.loss{color:#f3a18a}.note{font-size:14px;margin-top:12px}.status{color:var(--accent);margin-top:14px}.side{display:grid;gap:16px}.explanation{padding:16px}footer{margin-top:32px;border-top:1px solid var(--line);padding-top:16px}@media(max-width:760px){.hero{grid-template-columns:1fr}.compare{grid-template-columns:repeat(2,1fr)}}@media(max-width:470px){main{padding-top:25px}.compare{grid-template-columns:1fr}th,td{font-size:13px;padding:5px}}
+</style>
+<main>
+<nav><a href="../">Astro Party</a> / M101 · <a href="crossband.html">Shared light across filters</a></nav>
+<header>
+<h1>The Pinwheel Galaxy</h1>
+<p>Can a model of M101’s disk and spiral structure predict enough of the SDSS image to pay for itself in a lossless code?</p>
+<p class="status" id="coverage"></p>
+</header>
+<div class="hero">
+<figure class="card">
+<div class="hero-image"><img src="m101-m101-color.png" alt="A north-up SDSS g, r and i composite centered on the Pinwheel Galaxy"><span class="orientation">N ↑ · E ←</span></div>
+<figcaption>M101 · 57′ across. The composite maps SDSS <i>i</i>, <i>r</i>, and <i>g</i> to red, green, and blue.</figcaption>
+</figure>
+<div class="side">
+<figure class="card"><img src="m101-control-color.png" alt="SDSS three-band comparison field west of M101"><figcaption>Nearby comparison field · 31.2′ across, about 46′ west.</figcaption></figure>
+<p class="muted">Calibrated frames are projected onto a 3″ grid using nearest native pixels. The display stretches brightness to reveal faint structure.</p>
+</div>
+</div>
+<section>
+<h2>What the model extracts</h2>
+<div class="compare">
+<figure class="card"><img src="m101-observed.png" alt="Observed r-band crop of M101"><figcaption>Observed <i>r</i> band</figcaption></figure>
+<figure class="card"><img src="m101-disk.png" alt="Smooth radial disk fitted to M101"><figcaption>Radial disk</figcaption></figure>
+<figure class="card"><img src="m101-spiral.png" alt="Radial disk and fitted two-arm logarithmic component"><figcaption>Disk plus two-arm component</figcaption></figure>
+<figure class="card"><img src="m101-arm-component.png" alt="Signed map of the fitted two-arm component"><figcaption>Arm component alone</figcaption></figure>
+<figure class="card"><img src="m101-residual.png" alt="Signed brightness residual after subtracting the spiral model"><figcaption>Observed minus model</figcaption></figure>
+<div class="card explanation"><p>The fit uses a radial brightness profile and a two-arm logarithmic template with a shared pitch across bands. Warm colors in the signed maps show positive values and cool colors show negative values. The residual panel shows the fit error in brightness units, separate from how the exact bits are coded.</p></div>
+</div>
+</section>
+<section>
+<h2>Does the model pay for itself?</h2>
+<div class="card chart">
+<p>Measured extra bytes relative to the same exact range-coded mosaic pixels. Negative values save bytes. Each model pays for its parameters and learned probability table.</p>
+<table><thead><tr><th scope="col">Region</th><th scope="col">Baseline bytes</th><th scope="col">Disk</th><th scope="col">Disk + arms</th><th scope="col">Rotated arms</th></tr></thead><tbody id="results"></tbody></table>
+<p class="note muted" id="finding"></p>
+<p class="note muted">Both comparison cutouts are 31.2′ squares and use the same coverage mask. All payloads were checked against their derived FITS mosaics byte-for-byte. The source exposures are archived separately.</p>
+</div>
+</section>
+<footer><a href="m101-results.json">Measurements and contributing FITS frames</a> · <a href="../../design/lossless-compression-design.md">Design and methods</a> · <a href="https://science.nasa.gov/mission/hubble/science/explore-the-night-sky/hubble-messier-catalog/messier-101/">Independent Hubble view</a></footer>
+</main>
+<script>
+fetch("m101-results.json").then(response => {
+ if(!response.ok) throw Error("Results are not available yet");
+ return response.json();
+}).then(report => {
+ const summary=document.querySelector("#coverage");
+ summary.textContent=(100*report.common_coverage).toFixed(1)+"% common coverage across all three bands and both comparison regions";
+ const tbody=document.querySelector("#results");
+ const total=(region,key)=>Object.values(report.results[region].bands).reduce((sum,row)=>sum+row[key],0);
+ for(const [key,label] of [["m101","M101"],["control","West control"]]){
+  const row=document.createElement("tr"), title=document.createElement("th");
+  title.scope="row";title.textContent=label;row.append(title);
+  const base=total(key,"baseline"),cell=document.createElement("td");
+  cell.textContent=base.toLocaleString("en-US");row.append(cell);
+  for(const model of ["disk","spiral","rotated"]){
+   const result=document.createElement("td"), extra=total(key,model)-base;
+   result.textContent=(extra>0?"+":"")+extra.toLocaleString("en-US");
+   result.className=extra<0?"gain":"loss";row.append(result);
+  }
+  tbody.append(row);
+ }
+ const target=total("m101","disk")-total("m101","spiral");
+ const rotated=total("m101","rotated")-total("m101","spiral");
+ let sentence = target>0
+  ? "On M101, adding the fitted arms saves "+target.toLocaleString("en-US")+" bytes relative to the disk model."
+  : "On M101, adding the fitted arms costs "+Math.abs(target).toLocaleString("en-US")+" bytes relative to the disk model.";
+ sentence += rotated>0
+  ? " The fitted arms also beat the rotated template."
+  : " The rotated template is at least as compact.";
+ document.querySelector("#finding").textContent=sentence;
+}).catch(error=>{document.querySelector("#coverage").textContent=error.message;});
+</script>
+</html>

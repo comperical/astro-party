@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Local palettes · Astro Party</title>
+<style>
+:root{color-scheme:dark;--text:#f5f0e6;--muted:#b5c1cc;--line:#344250;--accent:#71dbc4}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 86% 0%,#21343f,transparent 50%),#10161e;color:var(--text);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1000px;width:92%;margin:auto;padding:52px 0}h1,h2,p,figure{margin:0}h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.05}h1{font-size:clamp(46px,8vw,98px);letter-spacing:-.055em;margin:18px 0}h2{font-size:clamp(30px,4vw,45px);margin-bottom:12px}p{max-width:68ch}a{color:var(--accent)}nav,.detail,.legend{color:var(--muted)}section{margin-top:38px}.panel{padding:clamp(12px,3vw,26px);border:1px solid var(--line);background:#171f2a;border-radius:14px}canvas{display:block;width:100%;height:auto;image-rendering:pixelated;aspect-ratio:2048 / 1361}.legend{display:flex;align-items:center;gap:12px;margin-top:12px}.ramp{height:10px;flex:1;max-width:240px;border-radius:6px;background:linear-gradient(90deg,#23305d,#4085a3,#71dbc4,#f4d393)}.detail{margin-top:12px;min-height:26px}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}th,td{padding:9px;text-align:right;border-bottom:1px solid var(--line)}th:first-child{text-align:left}tbody tr:last-child>*{border-bottom:0}.summary{border-top:1px solid var(--line);padding-top:16px}@media(max-width:500px){main{padding-top:25px}th,td{padding:6px;font-size:13px}}
+.result-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0}.result-metrics strong{display:block;color:var(--accent);font:clamp(23px,4vw,42px)/1.2 Georgia,serif}.result-metrics span{color:var(--muted);font-size:14px}.band-row{display:grid;grid-template-columns:20px 1fr 60px;gap:12px;align-items:center;margin-top:8px;font-variant-numeric:tabular-nums}.band-row meter{width:100%;accent-color:var(--accent)}.band-row span{text-align:right}@media(max-width:520px){.result-metrics{grid-template-columns:1fr}}
+.reuse-row{display:grid;grid-template-columns:95px 1fr 60px;align-items:center;gap:12px;margin-top:8px;font-variant-numeric:tabular-nums}.reuse-row meter{width:100%;accent-color:var(--accent)}.reuse-row strong{text-align:right}
+</style>
+<main>
+<nav><a href="./">Shared sky</a> / Local palettes · <a href="compression-lab.html">Compression lab</a></nav>
+<header><h1>Local palettes</h1>
+<p>A FITS pixel stores 32 bits, but many nearby pixels repeat the same exact bit patterns. Each tile gets a dictionary of its distinct values. Pixels refer to entries in that dictionary, with short codes for the most common values. The archive includes every dictionary.</p></header>
+<section>
+<h2>How many exact values repeat nearby?</h2>
+<figure class="panel">
+<canvas id="heatmap" width="32" height="43" role="img" aria-label="Heatmap of distinct pixel values in each tile of SDSS r-band field 184, excluding 128 overlap rows"></canvas>
+<figcaption>
+<div class="legend"><span>76 values</span><span class="ramp" aria-hidden="true"></span><span>498 values</span></div>
+<p id="detail" class="detail">Median: 164 distinct values per tile. Move over the map to inspect a tile.</p>
+<p>Field 184 · <i>r</i> band · tiles of up to 64 × 32 pixels. The first 128 rows are outside this map because the overlap codec handles them separately.</p>
+</figcaption>
+</figure>
+</section>
+<section>
+<h2>What it costs on one field</h2>
+<div class="panel"><table>
+<thead><tr><th scope="col">Band</th><th scope="col">Overlap payload</th><th scope="col">Tiled payload</th><th scope="col">Reduction</th></tr></thead>
+<tbody><tr><th scope="row">u</th><td>2,934,448</td><td>2,637,336</td><td>+10.1%</td></tr><tr><th scope="row">g</th><td>2,860,794</td><td>2,585,236</td><td>+9.6%</td></tr><tr><th scope="row">r</th><td>3,099,301</td><td>3,013,437</td><td>+2.8%</td></tr><tr><th scope="row">i</th><td>3,541,939</td><td>3,270,634</td><td>+7.7%</td></tr><tr><th scope="row">z</th><td>3,075,155</td><td>3,004,859</td><td>+2.3%</td></tr></tbody></table>
+<p class="detail">Sizes in bytes include the palette dictionaries, overlap data, and per-frame encoding fields. The same ZIP framing applies to both payloads. The encoder keeps the smaller entry.</p></div>
+</section>
+<section class="summary" id="full-archive">
+<h2>Full archive</h2>
+<div class="result-metrics">
+<div><strong>910.98 MB</strong><span>palette archive</span></div>
+<div><strong>10.11%</strong><span>smaller than the downloaded files</span></div>
+<div><strong>73.49 MB</strong><span>saved beyond overlap alone</span></div>
+</div>
+<div class="panel"><p>Payload savings by filter compared with overlap alone</p>
+<div class="band-row"><strong>u</strong><meter min="0" max="0.12" value="0.10760623" aria-label="u band reduction"></meter><span>10.8%</span></div><div class="band-row"><strong>g</strong><meter min="0" max="0.12" value="0.09672468" aria-label="g band reduction"></meter><span>9.7%</span></div><div class="band-row"><strong>r</strong><meter min="0" max="0.12" value="0.05181755" aria-label="r band reduction"></meter><span>5.2%</span></div><div class="band-row"><strong>i</strong><meter min="0" max="0.12" value="0.06507763" aria-label="i band reduction"></meter><span>6.5%</span></div><div class="band-row"><strong>z</strong><meter min="0" max="0.12" value="0.05790438" aria-label="z band reduction"></meter><span>5.8%</span></div>
+</div></section>
+
+<section class="summary" id="range-pilot">
+<h2>One dictionary, many tiles</h2>
+<p>Sorted tile dictionaries can share the same exact pixel words. The pilot stores those words once per frame and uses each tile’s histogram to range-code its ranks.</p>
+<div class="result-metrics">
+<div><strong>10.59%</strong><span>estimated savings on 30 frames</span></div>
+<div><strong>11.46%</strong><span>measured on one five-band field</span></div>
+<div><strong>188 bytes</strong><span>estimate error across that field</span></div>
+</div>
+<div class="panel"><p>Estimated savings by filter against the current palette archive</p>
+<div class="band-row"><strong>u</strong><meter min="0" max="0.15" value="0.13921373" aria-label="u band estimated reduction"></meter><span>13.9%</span></div>
+<div class="band-row"><strong>g</strong><meter min="0" max="0.15" value="0.08832192" aria-label="g band estimated reduction"></meter><span>8.8%</span></div>
+<div class="band-row"><strong>r</strong><meter min="0" max="0.15" value="0.12420990" aria-label="r band estimated reduction"></meter><span>12.4%</span></div>
+<div class="band-row"><strong>i</strong><meter min="0" max="0.15" value="0.11484957" aria-label="i band estimated reduction"></meter><span>11.5%</span></div>
+<div class="band-row"><strong>z</strong><meter min="0" max="0.15" value="0.06341103" aria-label="z band estimated reduction"></meter><span>6.3%</span></div>
+<p class="detail">All dictionaries, probability tables, overlap residuals, FITS metadata, and framing are counted. All five validation frames reconstructed byte-for-byte. The remaining sample figures are estimates.</p>
+</div>
+</section>
+
+<section class="summary" id="dictionary-reuse">
+<h2>How often tiles reuse a value</h2>
+<p>In field 190’s <i>r</i> band, the 3,648 tile dictionaries list 355,897 entries in all. They refer to just 6,012 distinct 32-bit words. The frame dictionary stores each word once, and every tile stores the indices it needs.</p>
+<div class="panel">
+<p>Exact values grouped by how many tile dictionaries contain them</p>
+<div class="reuse-row"><span>1 tile</span><meter min="0" max="6012" value="1127" aria-label="1,127 values used in 1 tile"></meter><strong>1,127</strong></div><div class="reuse-row"><span>2–9 tiles</span><meter min="0" max="6012" value="1364" aria-label="1,364 values used in 2–9 tiles"></meter><strong>1,364</strong></div><div class="reuse-row"><span>10–99 tiles</span><meter min="0" max="6012" value="1779" aria-label="1,779 values used in 10–99 tiles"></meter><strong>1,779</strong></div><div class="reuse-row"><span>100+ tiles</span><meter min="0" max="6012" value="1742" aria-label="1,742 values used in 100+ tiles"></meter><strong>1,742</strong></div>
+<p class="detail">Counts describe the image rows outside the overlap. Each tile contributes at most one occurrence per distinct word.</p>
+</div>
+</section>
+
+<section class="summary" id="range-full-corpus">
+<h2>Range coding across all 320 frames</h2>
+<div class="result-metrics">
+<div><strong>810.12 MB</strong><span>complete range archive</span></div>
+<div><strong>11.07%</strong><span>smaller than the palette archive</span></div>
+<div><strong>20.06%</strong><span>smaller than the downloaded files</span></div>
+</div>
+<div class="panel"><p>Measured payload savings by filter compared with local palettes</p>
+<div class="band-row"><strong>u</strong><meter min="0" max="0.16" value="0.13215484" aria-label="u band measured reduction"></meter><span>13.2%</span></div><div class="band-row"><strong>g</strong><meter min="0" max="0.16" value="0.09281005" aria-label="g band measured reduction"></meter><span>9.3%</span></div><div class="band-row"><strong>r</strong><meter min="0" max="0.16" value="0.12418055" aria-label="r band measured reduction"></meter><span>12.4%</span></div><div class="band-row"><strong>i</strong><meter min="0" max="0.16" value="0.10968071" aria-label="i band measured reduction"></meter><span>11.0%</span></div><div class="band-row"><strong>z</strong><meter min="0" max="0.16" value="0.09501875" aria-label="z band measured reduction"></meter><span>9.5%</span></div>
+<p class="detail">Archive totals include dictionaries, tile histograms, overlap residuals, FITS metadata, and all framing. All 320 FITS files passed byte-for-byte verification.</p>
+</div>
+</section>
+
+</main>
+<script>
+const counts=[213,131,162,203,99,183,159,149,184,216,220,221,188,157,109,264,256,128,113,95,90,145,132,97,117,167,163,174,141,100,118,138,226,127,162,183,87,101,130,140,183,210,216,243,180,137,108,270,276,133,93,98,92,134,141,103,123,171,165,171,143,153,115,184,217,125,163,185,101,106,133,142,176,211,232,333,181,141,111,279,274,142,93,98,94,148,147,122,132,180,166,170,142,101,123,147,255,137,180,192,99,103,189,141,181,218,293,228,185,166,107,268,277,146,90,104,97,150,145,99,128,180,156,177,141,95,118,141,216,125,179,191,100,108,131,159,182,235,239,237,189,146,115,263,269,147,97,146,102,151,171,99,176,191,174,170,140,94,116,140,211,124,165,187,99,109,126,150,183,242,237,297,178,143,116,273,286,152,94,115,106,164,163,102,131,189,184,171,133,93,244,142,220,141,160,184,90,107,143,152,184,245,243,214,181,144,111,276,270,188,99,106,111,163,144,99,130,184,184,187,135,97,118,137,234,144,177,185,94,106,232,145,199,246,238,218,194,160,127,257,272,396,135,147,99,156,147,99,134,190,209,185,169,95,118,144,258,143,197,198,167,101,123,146,203,245,237,217,190,152,109,256,271,148,106,145,101,156,143,97,128,184,207,194,149,95,115,149,308,141,185,206,96,101,129,164,202,243,235,207,191,155,111,266,273,143,100,105,100,207,151,100,134,188,178,217,161,101,130,148,244,139,243,197,100,108,145,166,213,236,243,303,184,136,117,265,292,151,95,113,110,168,147,101,129,202,203,197,165,106,142,326,250,139,186,200,142,111,148,168,272,241,230,214,187,128,100,260,301,145,92,128,124,154,161,101,121,186,184,194,287,112,132,315,230,149,186,211,103,113,136,164,214,235,246,220,184,127,105,270,265,146,93,105,113,153,151,105,146,188,194,195,158,111,134,163,225,168,181,217,125,111,138,161,212,246,237,207,171,129,106,246,268,165,98,107,100,149,150,98,131,187,186,196,161,119,131,157,224,180,234,206,109,114,144,164,212,238,240,218,169,130,105,251,274,182,172,109,96,168,154,103,147,183,182,198,157,109,126,155,250,137,191,211,108,115,136,166,198,239,238,199,173,135,108,257,275,151,121,116,110,152,151,97,128,187,218,192,160,107,134,153,223,138,190,208,106,112,142,168,204,238,231,196,171,133,98,250,261,147,91,117,109,154,169,99,129,201,186,248,194,112,125,157,227,138,189,208,102,115,140,160,251,241,227,204,170,125,103,239,289,145,97,129,162,153,158,90,126,184,184,199,167,108,132,155,226,147,251,205,102,113,148,160,205,296,221,197,166,155,103,251,253,140,172,109,96,153,143,105,342,234,181,206,179,105,129,155,231,135,190,205,110,153,181,166,208,232,213,203,169,152,106,244,251,155,92,102,100,152,140,91,216,383,186,216,416,147,127,153,226,141,203,214,104,181,144,163,220,231,219,199,159,149,122,253,255,139,93,101,141,146,137,92,113,173,185,215,186,106,130,155,222,140,187,209,102,114,141,162,207,229,217,201,178,200,128,260,248,139,95,98,498,169,135,94,152,173,179,192,164,109,145,157,278,300,190,208,109,113,138,164,218,303,221,193,194,161,126,266,254,154,115,97,98,140,138,89,124,188,169,194,186,107,126,211,216,144,176,220,107,122,144,163,219,232,224,210,199,162,126,278,253,140,91,96,94,142,139,119,118,180,172,191,157,105,143,152,216,129,173,205,102,108,135,165,257,262,215,225,215,180,156,335,251,133,89,101,95,142,140,92,114,177,171,183,157,102,130,209,213,123,169,208,101,146,135,160,191,221,217,227,214,159,121,285,266,133,90,97,89,138,141,93,123,172,167,192,259,107,130,184,228,131,168,210,108,116,142,150,198,218,231,234,207,162,126,278,285,136,89,98,95,144,139,103,120,180,178,184,154,101,123,151,271,131,165,207,105,136,429,173,193,221,254,235,195,162,138,305,286,166,91,102,95,148,154,109,139,191,170,178,149,102,124,145,222,132,175,215,95,111,192,150,193,227,254,238,206,156,122,281,292,147,102,187,90,156,172,115,138,196,170,188,173,103,124,149,212,132,173,194,102,108,131,231,198,227,258,227,249,159,122,299,264,162,101,109,102,175,173,123,150,208,170,203,147,111,121,156,214,131,170,197,102,102,154,152,188,254,284,238,212,198,119,288,270,167,107,117,106,214,179,107,146,207,182,181,150,125,149,146,217,133,174,201,98,110,132,170,194,252,260,235,211,180,127,290,335,160,109,119,114,171,167,128,141,210,202,196,146,99,125,147,224,146,174,199,103,104,125,151,201,265,275,352,235,162,125,281,283,165,118,117,143,189,165,112,145,204,206,225,145,99,125,141,237,151,190,195,100,113,126,150,212,254,264,232,204,173,156,283,287,153,114,119,112,171,164,118,140,247,209,332,158,101,121,143,240,158,207,187,124,141,137,156,221,279,257,233,211,192,155,305,276,165,110,118,119,182,227,115,144,209,205,220,151,106,120,159,238,154,216,197,166,115,122,160,232,252,260,219,223,201,155,321,300,166,109,120,121,171,185,114,142,215,200,207,169,109,134,247,240,152,239,208,99,104,137,186,230,252,267,229,261,193,153,301,283,160,117,113,112,167,168,111,139,200,202,219,179,220,151,175,239,163,205,225,261,120,156,170,232,258,262,252,228,192,203,375,285,185,107,114,111,177,167,107,142,205,214,208,207,213,148,167,234,152,195,224,164,191,209,180,226,258,265,261,255,199,182,338,296,182,117,119,135,170,163,111,148,206,209,216,188,116,145,176,232,154,207,218,124,123,166,173,240,251,277,353,264,206,162,315,272,166,130,113,153,177,164,113,140,241,200,219,177,113,145,165,237,166,201,220,117,127,156,176,228,255,267,288,234,226,211,321,304,195,106,114,108,175,172,149,155,257,222,205,179,122,141,170,349,156,205,226,109,123,147,172,225,322,281,289,254,232,205,348,306,163,105,136,109,165,196,134,171,211,209,212,176,116,144,177,185,151,156,178,91,93,119,143,176,201,210,205,177,162,124,258,223,136,76,83,87,141,150,92,126,170,164,169,133,86,107,140];
+const canvas=document.querySelector("#heatmap");
+const context=canvas.getContext("2d");
+const low=Math.min(...counts), high=Math.max(...counts);
+const colors=[[35,48,93],[64,133,163],[113,219,196],[244,211,147]];
+counts.forEach((count,index)=>{
+ const t=(count-low)/(high-low)*(colors.length-1);
+ const left=Math.min(Math.floor(t),colors.length-2), mix=t-left;
+ const color=colors[left].map((v,i)=>Math.round(v+(colors[left+1][i]-v)*mix));
+ context.fillStyle="rgb("+color.join(",")+")";
+ context.fillRect(index%canvas.width,Math.floor(index/canvas.width),1,1);
+});
+canvas.addEventListener("pointermove",event=>{
+ const rect=canvas.getBoundingClientRect();
+ const x=Math.min(canvas.width-1,Math.floor((event.clientX-rect.left)*canvas.width/rect.width));
+ const y=Math.min(canvas.height-1,Math.floor((event.clientY-rect.top)*canvas.height/rect.height));
+ document.querySelector("#detail").textContent="Tile "+(x+1)+", "+(y+1)+" · "+counts[y*canvas.width+x]+" distinct 32-bit values";
+});
+</script>
+</html>
