@@ -52,15 +52,15 @@ Run from the repository root to encode and verify the archive, then extract to a
 
 ## Human-readable structure
 
-Extracting structure has two goals. The codec should reuse shared information to reduce total archive size, and the project should make that information inspectable by humans. Keep visualizations and descriptions in [the display directory](../display/). Open new or updated displays in the `astro` Playwright session as the work progresses.
+Extracting structure has two goals. The codec should reuse shared information to reduce total archive size, and the project should make that information inspectable by humans. Keep visualizations and descriptions in [the display directory](archive/web-reports/). Open new or updated displays in the `astro` Playwright session as the work progresses.
 
 Show extracted structures alongside their source data and explain what viewers are seeing. Identify the frame IDs, filters, alignment, and display transformations wherever they affect interpretation. Use images, diagrams, and concise measurements to distinguish shared structure from residuals. Count any representation required by the decoder in the archive size. The display can visualize that representation and can also include explanatory material that the decoder does not require.
 
-The first display compares the shared rows of two adjacent SDSS frames and maps where the original pixel bits agree. [Explore the overlap](../display/index.html).
+The first display compares the shared rows of two adjacent SDSS frames and maps where the original pixel bits agree. [Explore the overlap](archive/web-reports/index.html).
 
 ## Second pass: local palettes
 
-Nearby pixels often repeat exact 32-bit words. For example, in the non-overlap portion of the held-out field 184 in the `r` band, the median 64 × 32 tile has 164 distinct words. The [local palette explorer](../display/local-palettes.html) shows how the dictionary size varies across the frame.
+Nearby pixels often repeat exact 32-bit words. For example, in the non-overlap portion of the held-out field 184 in the `r` band, the median 64 × 32 tile has 164 distinct words. The [local palette explorer](archive/web-reports/local-palettes.html) shows how the dictionary size varies across the frame.
 
 The encoder tiles the rows outside the inherited overlap. Each tile stores the original words in order of decreasing frequency. Pixel ranks below 255 fit in a byte, while rank 255 marks an escape to a separate stream of 16-bit ranks. Tiling dimensions were selected by band from the pilot fields 182 and 183 and checked on field 184 before the full run. Headers, extensions, padding, overlap residuals, tile dimensions, and dictionaries are all present in the archive. For each frame the encoder compares the complete candidate payload with the existing overlap entry and keeps the smaller entry.
 
@@ -98,7 +98,7 @@ Run from the repository root after creating the palette archive.
 ./astro-party/pysrc/AstroEntry.py ExtractSdssTool archive=/opt/rawdata/astro/sdss-range.zip destdir=/opt/rawdata/astro/restored-range-fits
 ```
 
-The [dictionary reuse display](../display/local-palettes.html#dictionary-reuse) shows how exact pixel words are reused across tiles in one frame.
+The [dictionary reuse display](archive/web-reports/local-palettes.html#dictionary-reuse) shows how exact pixel words are reused across tiles in one frame.
 
 | Full-corpus result | Bytes |
 | --- | ---: |
@@ -109,7 +109,7 @@ The [dictionary reuse display](../display/local-palettes.html#dictionary-reuse) 
 | Additional savings against the palette archive | 100,860,479 (11.07%) |
 | Total savings against the original files | 203,319,788 (20.06%) |
 
-The range encoder was selected for all 320 frames. The measured archive includes every decoder-required stream and all ZIP framing. All 320 reconstructed FITS files matched their decompressed inputs byte-for-byte. The completed archive is `/opt/rawdata/astro/sdss-range.zip`. See the [full-corpus display](../display/local-palettes.html#range-full-corpus) for measured savings by filter.
+The range encoder was selected for all 320 frames. The measured archive includes every decoder-required stream and all ZIP framing. All 320 reconstructed FITS files matched their decompressed inputs byte-for-byte. The completed archive is `/opt/rawdata/astro/sdss-range.zip`. See the [full-corpus display](archive/web-reports/local-palettes.html#range-full-corpus) for measured savings by filter.
 
 ## Statistical screening for the next codec change
 
@@ -132,12 +132,12 @@ A refinement compared six histogram transforms on the development fields. The wi
 
 The selected transform was encoded and decoded on two further blocks, 162–163 and 203–204. It saved bytes on all 20 frames and reconstructed all 20 FITS files byte-for-byte. Fully accounted frame payloads fell from **51,059,394 to 49,215,397 bytes**, a **3.61% measured reduction**. Actual bytes exceeded the estimate by 780. The production range archive remains the baseline for this experiment.
 
-The next codec change is to add the validated coarse square-root histogram mode and compare it with the existing exact histogram mode on the complete corpus. [View the compression lab](../display/compression-lab.html).
+The next codec change is to add the validated coarse square-root histogram mode and compare it with the existing exact histogram mode on the complete corpus. [View the compression lab](archive/web-reports/compression-lab.html).
 
 ```bash
-/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_statistics.py --output astro-party/display/compression-statistics.json
-/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_context_statistics.py --output astro-party/display/context-statistics.json
-/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_quantized_trial.py --output astro-party/display/quantized-histogram-confirmation.json
+/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_statistics.py --output astro-party/design/archive/web-reports/compression-statistics.json
+/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_context_statistics.py --output astro-party/design/archive/web-reports/context-statistics.json
+/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/sdss_quantized_trial.py --output astro-party/design/archive/web-reports/quantized-histogram-confirmation.json
 ```
 
 ## Astronomical structure experiment: M101
@@ -153,7 +153,7 @@ The models fit a smooth radial median profile, then add a tapered two-arm logari
 | M101 | 1,594,312 | +3 | +26 | +80 |
 | West control | 1,565,836 | +472 | +514 | +536 |
 
-All 24 baseline and object-model payloads decoded byte-for-byte. The fitted arms beat the rotated template on M101 by 54 bytes, but the baseline still wins. The pitch search selected its −35° boundary on M101, so the selected pitch should not be interpreted as a physical measurement. The result gives no net compression validation for this particular disk-plus-spiral representation. The [M101 display](../display/m101/) shows the calibrated mosaic, fitted components, residuals, and full accounting.
+All 24 baseline and object-model payloads decoded byte-for-byte. The fitted arms beat the rotated template on M101 by 54 bytes, but the baseline still wins. The pitch search selected its −35° boundary on M101, so the selected pitch should not be interpreted as a physical measurement. The result gives no net compression validation for this particular disk-plus-spiral representation. The [M101 display](archive/web-reports/m101/) shows the calibrated mosaic, fitted components, residuals, and full accounting.
 
 ```bash
 ./astro-party/pysrc/AstroEntry.py DownloadM101Tool
@@ -173,10 +173,10 @@ The selected M101 predictor uses 70% of the 9″ average and 30% of the 45″ av
 
 The aligned predictor reduces the full M101 payload by 0.31% and saves an estimated 1,719 net bytes on held-out M101 blocks. Both triplets reconstruct their six comparison FITS files byte-for-byte. On held-out M101 blocks, 1,099 of 2,173 gross estimated saved bytes are outside the central 3′, with most of those between 3′ and 8′. The alignment controls and spatial concentration support shared astronomical brightness structure. This test does not isolate specific spiral arms, separate diffuse light from point sources, or establish a new astronomical discovery.
 
-The standalone payloads are `/opt/rawdata/astro/m101/mosaics/{m101,control}-crossband.bin`. Use `decode_triplet` in `m101_crossband.py` to recover the g, r, and i FITS byte streams. The [shared-light display](../display/m101/crossband.html) includes the fitted reference, brightness classes, held-out savings map, and control comparison.
+The standalone payloads are `/opt/rawdata/astro/m101/mosaics/{m101,control}-crossband.bin`. Use `decode_triplet` in `m101_crossband.py` to recover the g, r, and i FITS byte streams. The [shared-light display](archive/web-reports/m101/crossband.html) includes the fitted reference, brightness classes, held-out savings map, and control comparison.
 
 ```bash
-/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/m101_crossband.py --display astro-party/display/m101 --archive-dir /opt/rawdata/astro/m101/mosaics
+/opt/rawdata/pyworld/astro/bin/python3 astro-party/pysrc/m101_crossband.py --display astro-party/design/archive/web-reports/m101 --archive-dir /opt/rawdata/astro/m101/mosaics
 ```
 
 ### Coarse-to-fine spatial range coding
@@ -187,4 +187,13 @@ Mode `T` uses the spatial model without frame overlap and mode `U` applies it af
 
 Given an existing range archive, run the spatial pass and verify with `./pysrc/AstroEntry.py SpatialCompressSdssTool srcdir=/opt/rawdata/astro/m101 baseline=/path/to/range.zip archive=/path/to/spatial.zip`.
 
-On all 198 M101 source frames, spatial coding reduced the range archive from 537,787,158 to 537,166,442 bytes, saving 620,716 bytes after all model tables and ZIP framing. Total savings against the downloaded bzip2 files were 132,407,149 bytes (19.77%). All 198 entries selected a spatial mode. The [M101 results page](../display/m101/results.html) includes the full size comparison and a sample from the conditional model.
+On all 198 M101 source frames, spatial coding reduced the range archive from 537,787,158 to 537,166,442 bytes, saving 620,716 bytes after all model tables and ZIP framing. Total savings against the downloaded bzip2 files were 132,407,149 bytes (19.77%). All 198 entries selected a spatial mode. The [M101 results page](archive/web-reports/m101/results.html) includes the full size comparison and a sample from the conditional model.
+
+The [M101 sampling and stellar modeling design](m101-stellar-modeling.md) records the sampling diagnostics, eight profile models, and held-out results for ten isolated stars.
+
+## Detector calibration experiment on the M51 batch
+
+The detector model uses the original FITS calibration extensions to
+represent the published raster as range-coded integer counts with exact
+word corrections. See the [statistical screen, archive format, and
+validation results](sdss-detector-compression.md).

@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#10131e">
+  <title>Astro Lab · Statistical Explorer</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/explorer/lab.css">
+  <script src="/explorer/lab.js" defer></script>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#explorer"><span class="brand-mark" aria-hidden="true"><i></i></span><span>Astro Lab<small>SDSS RESEARCH WORKSPACE</small></span></a>
+    <nav aria-label="Workspace">
+      <a href="#explorer" data-section="explorer" class="selected" aria-current="page"><span class="nav-icon" aria-hidden="true">⌗</span> Explorer</a>
+      <a href="#library" data-section="library"><span class="nav-icon" aria-hidden="true">▦</span> Data Library</a>
+      <a href="#compression" data-section="research"><span class="nav-icon" aria-hidden="true">◫</span> Research</a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="storage-mark" aria-hidden="true">▱</div>
+      <div><strong>Raw data</strong><small id="sidebar-size">Connecting to workspace</small></div>
+    </div>
+  </aside>
+  <div class="body">
+    <header class="topbar">
+      <div class="breadcrumb"><span>Workspace</span><span aria-hidden="true">/</span><strong id="crumb">Statistical Explorer</strong></div>
+      <div class="top-status" id="connection"><span></span> Connecting</div>
+    </header>
+    <main>
+      <section id="page-explorer" class="page">
+        <div class="page-heading">
+          <div><h1>Statistical Explorer</h1><p>Inspect calibrated images and measure structure in the raw SDSS data.</p></div>
+          <details class="export-menu">
+            <summary class="button secondary"><span aria-hidden="true">↓</span> Export results <span aria-hidden="true">⌄</span></summary>
+            <div><button id="export-json" disabled>Analysis JSON</button><button id="export-csv" disabled>Histogram CSV</button></div>
+          </details>
+        </div>
+        <div class="summary-strip" aria-label="Current sample summary">
+          <div><span class="metric-label">SAMPLED PIXELS</span><strong id="metric-count">—</strong><small id="metric-coverage">Finite sample values</small></div>
+          <div><span class="metric-label">MEDIAN</span><strong id="metric-median">—</strong><small class="metric-unit">Calibrated nanomaggies / pixel</small></div>
+          <div><span class="metric-label">ROBUST SCALE</span><strong id="metric-mad">—</strong><small>1.4826 × median absolute deviation</small></div>
+          <div><span class="metric-label">LAG-1 CORRELATION</span><strong id="metric-lag">—</strong><small>Horizontal pixel neighbors</small></div>
+        </div>
+        <div class="workspace-grid">
+          <article class="panel viewer">
+            <div class="panel-header viewer-header">
+              <div><h2><span class="square-icon" aria-hidden="true">◎</span> Image &amp; sample</h2><p id="frame-caption">Select an image to inspect its pixels.</p></div>
+              <div class="view-actions">
+                <button class="button small secondary" id="inspect-coding" disabled>Inspect encoding</button>
+                <button class="button small secondary" id="download-frame" disabled>↓ Download image</button>
+              </div>
+            </div>
+            <div class="viewer-toolbar">
+              <div><label>Stretch <select id="stretch"><option value="asinh">Asinh</option><option value="linear">Linear</option><option value="sqrt">Square root</option></select></label>
+              <label>Palette <select id="palette"><option value="indigo">Indigo</option><option value="heat">Heat</option><option value="gray">Grayscale</option></select></label></div>
+              <div class="view-actions"><button id="focus-region" class="text-button" disabled>Focus region</button><button id="reset-region" class="text-button" disabled>Reset</button></div>
+            </div>
+            <div class="image-pair">
+              <div>
+                <h3 id="source-image-label">Original observation</h3>
+                <div class="viewport" id="viewport">
+                  <div class="frame-stage" id="frame-stage">
+                    <img id="frame-image" hidden alt="Intensity preview of the source image" draggable="false">
+                    <div id="roi-outline" class="roi-outline" hidden></div>
+                  </div>
+                  <div class="image-placeholder" id="image-placeholder">Loading image…</div>
+                  <span class="image-coordinate" id="coordinate" hidden></span>
+                </div>
+              </div>
+              <div>
+                <h3 id="sample-image-label">Synthetic exposure</h3>
+                <div class="viewport sample-viewport">
+                  <div class="frame-stage synthetic-stage" id="synthetic-stage" hidden>
+                    <img id="synthetic-image" alt="Synthetic exposure drawn from the fitted scene" draggable="false">
+                  </div>
+                  <canvas id="sample-image" class="sample-image" aria-label="Image of sampled pixel locations" role="img" hidden></canvas>
+                  <div class="image-placeholder sample-empty" id="sample-placeholder" aria-live="polite"><span id="sample-message">Run analysis to show sampled pixels.</span><button type="button" class="button secondary small" id="view-sampled-frame" hidden>View sampled frame</button></div>
+                </div>
+              </div>
+            </div>
+            <div class="image-footer"><span id="dimensions">Native detector coordinates</span><span class="legend-gradient" id="legend-gradient"></span><span id="stretch-limits">Intensity stretch</span></div>
+            <div class="viewer-detail"><span id="view-region">Drag on the image to select a region.</span><select id="plane" aria-label="Image plane" hidden></select></div>
+            <div class="sample-detail">
+              <label>Right pane <select id="sample-mode"><option value="synthetic">Synthetic exposure</option><option value="pixels">Observed pixel subset</option></select></label>
+              <label id="sample-locations-label" hidden><input type="checkbox" id="sample-locations"> Highlight sample locations</label>
+              <label id="synthetic-stars-label"><input type="checkbox" id="synthetic-stars" checked> Gaia stars</label>
+              <label id="synthetic-spikes-label"><input type="checkbox" id="synthetic-spikes" checked> Diffraction spikes</label>
+              <label id="synthetic-extended-label"><input type="checkbox" id="synthetic-extended" checked> SDSS extended sources</label>
+              <button class="button secondary small" id="generate-exposure" type="button">Generate exposure</button>
+              <a class="button secondary small" id="download-synthetic" hidden>↓ Synthetic FITS</a>
+              <span id="sample-caption" role="status">Uses the sampling seed.</span>
+            </div>
+          </article>
+          <aside class="panel settings">
+            <div class="panel-header"><div><h2><span class="square-icon" aria-hidden="true">≡</span> Sampling controls</h2><p>Choose the data and how to sample it.</p></div></div>
+            <form id="sampling">
+              <div class="control-grid"><label class="field">Data source<select id="source-kind"></select></label><label class="field">Dataset<select name="dataset" id="dataset"></select></label></div>
+              <div class="control-grid">
+                <label class="field">Band<select id="band" name="band"></select></label>
+                <label class="field">Analyze as<select name="representation" id="representation"><option value="flux">Stored image values</option><option value="counts">Detector counts</option><option value="residual">Calibration residual</option></select></label>
+              </div>
+              <label class="field">Preview frame<select name="frame" id="frame"></select></label>
+              <fieldset class="scope"><legend>Sample scope</legend><label><input type="radio" name="scope" value="frame" checked><span>Single frame</span></label><label><input type="radio" name="scope" value="batch"><span>Frame batch</span></label></fieldset>
+              <div class="control-grid">
+                <label class="field">Strategy<select name="method"><option value="random">Uniform random</option><option value="grid">Regular grid</option></select></label>
+                <label class="field">Pixels / frame<input name="points" type="number" min="100" max="100000" step="1" value="12000" required></label>
+              </div>
+              <div class="control-grid">
+                <label class="field">Random seed<input name="seed" type="number" min="0" max="4294967295" value="42" required></label>
+                <label class="field">Histogram bins<input name="bins" type="number" min="8" max="144" value="48" required></label>
+              </div>
+              <div class="control-grid">
+                <label class="field">Histogram range<select name="histogram_range"><option value="central">Central 99%</option><option value="full">Full sample</option></select></label>
+                <label class="field" id="batch-field" hidden>Frames in batch<input name="frame_count" type="number" min="1" max="24" value="6" required></label>
+              </div>
+              <details class="roi-fields">
+                <summary>Detector region</summary>
+                <div class="control-grid" id="roi-fields">
+                  <label class="field">X min<input name="x0" type="number" min="0" placeholder="0"></label>
+                  <label class="field">Y min<input name="y0" type="number" min="0" placeholder="0"></label>
+                  <label class="field">X max<input name="x1" type="number" min="1" placeholder="Width"></label>
+                  <label class="field">Y max<input name="y1" type="number" min="1" placeholder="Height"></label>
+                </div>
+              </details>
+              <details class="roi-fields" id="batch-filters" hidden>
+                <summary>Batch filters</summary>
+                <div class="control-grid">
+                  <label class="field">Imaging run<select name="run" id="run-filter"></select></label>
+                  <label class="field">Camera column<select name="camera" id="camera-filter"><option value="0">All columns</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select></label>
+                  <label class="field">First field<input name="field_min" type="number" min="0" max="9999" placeholder="Any"></label>
+                  <label class="field">Last field<input name="field_max" type="number" min="0" max="9999" placeholder="Any"></label>
+                </div>
+              </details>
+              <details class="roi-fields" id="pair-controls">
+                <summary>Compare another frame</summary>
+                <div class="pair-fields">
+                  <label class="field">Comparison frame<select name="reference" id="reference"></select></label>
+                  <label class="field">Registration<select name="alignment"><option value="sky">Sky coordinates (WCS)</option><option value="detector">Detector coordinates</option></select></label>
+                </div>
+              </details>
+              <button class="button primary run" id="run" type="submit" disabled><span aria-hidden="true">▸</span> Run analysis</button>
+              <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+            </form>
+          </aside>
+        </div>
+        <div class="chart-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><h2>Pixel distribution</h2><p>Histogram of sampled intensities</p></div><div class="chart-tools"><span class="tag" id="hist-tag">Counts</span><select class="chart-select" id="hist-scale" aria-label="Histogram count axis"><option value="linear">Linear count</option><option value="log">Log count</option></select></div></div>
+            <div class="plot" id="hist-plot"><canvas id="histogram" aria-label="Histogram of sampled intensity values" role="img"></canvas><span class="plot-tip" hidden></span></div>
+            <div class="chart-footer" id="hist-range">Run an analysis to calculate the distribution.</div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><h2>Spatial dependence</h2><p id="lag-description">Pearson r by detector-pixel separation</p></div><select class="chart-select" id="lag-mode" aria-label="Spatial statistic"><option value="r">Correlation</option><option value="semivariance">Semivariance</option></select></div>
+            <div class="plot" id="lag-plot"><canvas id="lag-chart" aria-label="Horizontal and vertical spatial correlation by lag" role="img"></canvas><span class="plot-tip" hidden></span></div>
+            <div class="chart-footer legends"><span><i></i> Horizontal</span><span><i></i> Vertical</span></div>
+          </article>
+        </div>
+        <article class="panel chart-panel comparison-panel" id="comparison-panel" hidden>
+          <div class="panel-header"><div><h2>Paired-pixel comparison</h2><p id="comparison-caption"></p></div><span class="tag" id="pair-tag"></span></div>
+          <div class="plot pair-plot"><canvas id="pair-chart" aria-label="Scatter plot of paired pixels from two frames" role="img"></canvas></div>
+          <div class="chart-footer" id="pair-summary"></div>
+        </article>
+        <div class="chart-grid lower-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><h2>Descriptive statistics</h2><p>Spread, tails, and sample coverage</p></div></div>
+            <div class="table-wrap"><table><thead><tr><th>Measure</th><th>Value</th></tr></thead><tbody id="summary-table"></tbody></table></div>
+          </article>
+          <article class="panel chart-panel">
+            <div class="panel-header"><div><h2>Sampled frames</h2><p>Per-frame medians and robust spread</p></div></div>
+            <div class="table-wrap frame-table"><table><thead><tr><th>Frame</th><th>Pixels</th><th>Median</th><th>MAD</th></tr></thead><tbody id="frame-table"></tbody></table></div>
+          </article>
+        </div>
+        <article class="panel chart-panel band-panel" id="band-panel" hidden>
+          <div class="panel-header"><div><h2>Sample by band</h2><p>Finite pixels and brightness statistics in each filter</p></div></div>
+          <div class="table-wrap"><table><thead><tr><th>Band</th><th>Pixels</th><th>Median</th><th>MAD</th><th>P05</th><th>P95</th></tr></thead><tbody id="band-table"></tbody></table></div>
+        </article>
+      </section>
+      <section id="page-library" class="page" hidden>
+        <div class="page-heading"><div><h1>Data Library</h1><p>Browse raw exposures, FITS mosaics, model products, and lossless archives.</p></div></div>
+        <div id="dataset-cards" class="dataset-cards"></div>
+        <article class="panel data-panel">
+          <div class="panel-header"><div><h2>Workspace files</h2><p id="file-count">Loading local inventory…</p></div></div>
+          <div class="filters">
+            <label class="field">Search<input id="library-search" type="search" placeholder="Filename, run, field…"></label>
+            <label class="field">Dataset<select id="library-dataset"></select></label>
+            <label class="field">File type<select id="library-kind"></select></label>
+            <label class="field">Data source<select id="library-source"></select></label>
+          </div>
+          <div class="table-wrap"><table class="library-table"><thead><tr><th>File</th><th>Dataset</th><th>Data source</th><th>Type</th><th>Size</th><th>Actions</th></tr></thead><tbody id="library-table"></tbody></table></div>
+          <div class="pagination"><button id="previous-files" class="button secondary small">Previous</button><span id="library-page"></span><button id="next-files" class="button secondary small">Next</button></div>
+        </article>
+      </section>
+      <div id="research-workspace" hidden>
+        <nav class="research-nav" aria-label="Research views">
+          <a href="#compression" data-page="compression">Compression</a>
+          <a href="#budget" data-page="budget" hidden>Archive Budget</a>
+          <a href="#noise" data-page="noise" hidden>Detector Noise</a>
+          <a href="#models" data-page="models">Scene Models</a>
+        </nav>
+        <section id="page-compression" class="page" hidden>
+          <div class="page-heading"><div><h1>Compression</h1><p>Follow the lossless code from the full archive to an individual detector pixel.</p></div></div>
+          <div id="compression-content"></div>
+        </section>
+        <section id="page-budget" class="page" hidden>
+          <div class="page-heading"><div><h1>Archive Budget</h1><p>Compare where pixels are located in the signal distribution with where their codelength goes.</p></div></div>
+          <div id="budget-content"></div>
+        </section>
+        <section id="page-noise" class="page" hidden>
+          <div class="page-heading"><div><h1>Detector Noise</h1><p>Locate where count predictions are uncertain and where the archive spends its bits.</p></div></div>
+          <div id="noise-content"></div>
+        </section>
+        <section id="page-models" class="page" hidden>
+          <div class="page-heading"><div><h1>Scene Models</h1><p>Inspect fitted galaxy profiles, point-source widths, and independent-exposure results.</p></div>
+          <label class="field target-select">Target<select id="model-target"><option value="m51">M51 &amp; NGC 5195</option><option value="m101">M101</option></select></label></div>
+          <div id="models-content"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>

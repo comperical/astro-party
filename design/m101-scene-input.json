@@ -1,0 +1,10 @@
+{
+  "center_deg": [210.8023, 54.3489],
+  "grid_size": 384,
+  "grid_pixel_arcsec": 4.0,
+  "bands": "gri",
+  "scene_runs": [3712, 3705],
+  "objects": [
+    {"name": "M101", "center_deg": [210.8023, 54.3489], "radius_arcsec": 680}
+  ]
+}

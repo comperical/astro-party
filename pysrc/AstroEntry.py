@@ -9,7 +9,7 @@ import CodeSetup as SETUP
 
 
 class RunServerTool:
-    """./AstroEntry.py RunServerTool [host=127.0.0.1] [port=8000]"""
+    """./AstroEntry.py RunServerTool [host=127.0.0.1] [port=8005]"""
 
     @staticmethod
     def check_tailscale_serve(port):
@@ -64,8 +64,10 @@ class RunServerTool:
         return False
 
     def run_op(self, argmap):
+        from astro_webapp import DEFAULT_PORT, create_app
+
         host = argmap.getStr("host", "127.0.0.1")
-        port = argmap.getInt("port", 8000)
+        port = argmap.getInt("port", DEFAULT_PORT)
         if not 1 <= port <= 65535:
             print("RunServerTool requires a fixed port from 1 to 65535 for Tailscale Serve.",
                   file=sys.stderr)
@@ -73,25 +75,11 @@ class RunServerTool:
         if not self.check_tailscale_serve(port):
             return 1
 
-        from pathlib import Path
-
-        from flask import Flask, send_from_directory
-
-        display = Path(__file__).resolve().parents[1] / "display"
-        app = Flask(__name__, static_folder=None)
-
-        @app.get("/", defaults={"asset": ""})
-        @app.get("/<path:asset>")
-        def report(asset):
-            if not asset or asset.endswith("/"):
-                asset += "index.html"
-            return send_from_directory(display, asset)
-
         local_host = "akamon.local" if host == "0.0.0.0" else host
         if ":" in local_host:
             local_host = f"[{local_host}]"
         print(f"Local URL: http://{local_host}:{port}/", flush=True)
-        app.run(host=host, port=port)
+        create_app().run(host=host, port=port)
 
 
 class DownloadSdssImageTool:
@@ -172,7 +160,7 @@ class RangeCompressSdssTool:
 
 
 class SpatialCompressSdssTool:
-    """./AstroEntry.py SpatialCompressSdssTool [srcdir=/opt/rawdata/astro] [baseline=PATH] [archive=PATH]"""
+    """./AstroEntry.py SpatialCompressSdssTool [srcdir=PATH] [baseline=PATH] [archive=PATH] [stellar=yes]"""
 
     def run_op(self, argmap):
         from pathlib import Path
@@ -181,10 +169,12 @@ class SpatialCompressSdssTool:
 
         source = Path(argmap.getStr("srcdir", "/opt/rawdata/astro"))
         baseline = Path(argmap.getStr("baseline", str(source / "sdss-range.zip")))
-        archive = Path(argmap.getStr("archive", str(source / "sdss-spatial.zip")))
-        count = compress_sdss.enhance(baseline, archive, spatial=True)
+        stellar = argmap.getStr("stellar", "no") == "yes"
+        label = "stellar" if stellar else "spatial"
+        archive = Path(argmap.getStr("archive", str(source / f"sdss-{label}.zip")))
+        count = compress_sdss.enhance(baseline, archive, spatial=True, stellar=stellar)
         compress_sdss.verify(archive, source)
-        print(f"{count} spatial entries; {baseline.stat().st_size:,} → {archive.stat().st_size:,} bytes")
+        print(f"{count} {label} entries; {baseline.stat().st_size:,} → {archive.stat().st_size:,} bytes")
 
 
 class DownloadM101Tool:

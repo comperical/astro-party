@@ -37,6 +37,28 @@
 <h2>Modeling individual stars</h2>
 <p><a href="stars/">Explore ten native SDSS star cutouts</a> and compare the profile fits, signed residuals, and held-out prediction errors.</p>
 </section>
+<section aria-labelledby="stellar-samples">
+<h2 id="stellar-samples">Full-frame stellar samples</h2>
+<p>Compare three native SDSS exposures with draws from the spatial and stellar codecs. Each comparison uses the same brightness stretch. Open an image at its full 2048 × 1489 resolution to inspect the fitted star cores.</p>
+<h3><i>r</i> band, field 187</h3>
+<div class="samples">
+<figure><a href="stellar-samples/frame-r-003712-3-0187-observed.png"><img src="stellar-samples/frame-r-003712-3-0187-observed.png" loading="lazy" width="2048" height="1489" alt="Observed exposure, r band, field 187"></a><figcaption>Observed exposure</figcaption></figure>
+<figure><a href="stellar-samples/frame-r-003712-3-0187-spatial.png"><img src="stellar-samples/frame-r-003712-3-0187-spatial.png" loading="lazy" width="2048" height="1489" alt="Spatial-only draw, r band, field 187"></a><figcaption>Spatial-only draw</figcaption></figure>
+<figure><a href="stellar-samples/frame-r-003712-3-0187-stellar.png"><img src="stellar-samples/frame-r-003712-3-0187-stellar.png" loading="lazy" width="2048" height="1489" alt="Stellar PSF draw, r band, field 187"></a><figcaption>Stellar PSF draw</figcaption></figure>
+</div>
+<h3><i>g</i> band, field 189</h3>
+<div class="samples">
+<figure><a href="stellar-samples/frame-g-003712-4-0189-observed.png"><img src="stellar-samples/frame-g-003712-4-0189-observed.png" loading="lazy" width="2048" height="1489" alt="Observed exposure, g band, field 189"></a><figcaption>Observed exposure</figcaption></figure>
+<figure><a href="stellar-samples/frame-g-003712-4-0189-spatial.png"><img src="stellar-samples/frame-g-003712-4-0189-spatial.png" loading="lazy" width="2048" height="1489" alt="Spatial-only draw, g band, field 189"></a><figcaption>Spatial-only draw</figcaption></figure>
+<figure><a href="stellar-samples/frame-g-003712-4-0189-stellar.png"><img src="stellar-samples/frame-g-003712-4-0189-stellar.png" loading="lazy" width="2048" height="1489" alt="Stellar PSF draw, g band, field 189"></a><figcaption>Stellar PSF draw</figcaption></figure>
+</div>
+<h3><i>i</i> band, field 88</h3>
+<div class="samples">
+<figure><a href="stellar-samples/frame-i-003705-1-0088-observed.png"><img src="stellar-samples/frame-i-003705-1-0088-observed.png" loading="lazy" width="2048" height="1489" alt="Observed exposure, i band, field 88"></a><figcaption>Observed exposure</figcaption></figure>
+<figure><a href="stellar-samples/frame-i-003705-1-0088-spatial.png"><img src="stellar-samples/frame-i-003705-1-0088-spatial.png" loading="lazy" width="2048" height="1489" alt="Spatial-only draw, i band, field 88"></a><figcaption>Spatial-only draw</figcaption></figure>
+<figure><a href="stellar-samples/frame-i-003705-1-0088-stellar.png"><img src="stellar-samples/frame-i-003705-1-0088-stellar.png" loading="lazy" width="2048" height="1489" alt="Stellar PSF draw, i band, field 88"></a><figcaption>Stellar PSF draw</figcaption></figure>
+</div>
+</section>
 <section aria-labelledby="sampling">
 <h2 id="sampling">Sampling the range model</h2>
 <p>For each pixel in a tile, the sampler independently draws an exact FITS pixel word from that tile’s dictionary. A word that appeared <var>n</var> times in a tile of <var>N</var> pixels has probability <var>n</var> ÷ <var>N</var>. The draw uses the stored histograms and a fixed random seed of 42.</p>

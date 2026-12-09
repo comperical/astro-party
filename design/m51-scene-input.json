@@ -1,0 +1,10 @@
+{
+  "center_deg": [202.482, 47.23],
+  "grid_size": 384,
+  "grid_pixel_arcsec": 2.0,
+  "scene_runs": [3699, 3716],
+  "objects": [
+    {"name": "M51", "center_deg": [202.469575, 47.195258], "radius_arcsec": 275},
+    {"name": "NGC 5195", "center_deg": [202.498292, 47.266128], "radius_arcsec": 125}
+  ]
+}

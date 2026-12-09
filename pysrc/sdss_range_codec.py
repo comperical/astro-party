@@ -16,6 +16,8 @@ TILE_SHAPES = {"u": (32, 32), "g": (24, 32), "r": (24, 32),
                "i": (16, 32), "z": (32, 32)}
 RANGE_MODES = (b"R", b"S")
 SPATIAL_MODES = (b"T", b"U")
+STELLAR_MODES = (b"V", b"W")
+STELLAR_SIZE = struct.Struct(">H")
 SPATIAL_TABLE_BYTES = int(np.prod(spatial_model.TABLE_SHAPE))
 
 
@@ -24,12 +26,18 @@ def tile_model(counts):
 
 
 def encode(data, skip_rows, tile_height, tile_width, *, spatial=False):
+    payload, _ = _encode(data, skip_rows, tile_height, tile_width, spatial=spatial)
+    return payload
+
+
+def _encode(data, skip_rows, tile_height, tile_width, *, spatial, stellar=False):
+    """Return the smallest eligible payload and whether it uses stellar profiles."""
     start, _, width = image_layout(data)
     start += skip_rows * width * 4
     pixels = image(data)[skip_rows:]
     values = np.unique(pixels)
     if values.size > 65536 or not values.size:
-        return None
+        return None, False
 
     dictionaries = bytearray(DICTIONARY_SIZE.pack(values.size))
     dictionaries.extend(values.astype(">u4").tobytes())
@@ -47,29 +55,63 @@ def encode(data, skip_rows, tile_height, tile_width, *, spatial=False):
         elif words.size > 1:
             encoder.encode(ranks.astype(np.int32).ravel(), tile_model(counts))
 
-    prefix = b""
+    prefix = side = b""
     if spatial:
         table = spatial_model.fit(records)
         prefix = table.tobytes()
         weights = np.exp2(table.astype(np.float64) / 32)
-        for shape, ranks, words, counts in records:
+        regions = {}
+        if stellar:
+            import sdss_stellar_model as stellar_model
+
+            side, regions = stellar_model.select(pixels, (tile_height, tile_width),
+                                                 records, weights)
+        if regions:
+            alternative = constriction.stream.queue.RangeEncoder()
+        tiles_wide = (width + tile_width - 1) // tile_width
+        for index, (shape, ranks, words, counts) in enumerate(records):
             if words.size > 1:
+                region = regions.get(divmod(index, tiles_wide))
                 for group, distribution in spatial_model.groups(ranks, shape, words, counts,
                                                                  weights):
-                    encoder.encode(ranks[group], tile_model(distribution))
+                    model = tile_model(distribution)
+                    encoder.encode(ranks[group], model)
+                    if regions and not region:
+                        alternative.encode(ranks[group], model)
+                if region:
+                    for group, distribution in stellar_model.groups(
+                        ranks, shape, words, counts, weights, region
+                    ):
+                        alternative.encode(ranks[group], tile_model(distribution))
 
     end = start + pixels.nbytes
+    ranks_stream = encoder.get_compressed().astype("<u4", copy=False).tobytes()
+    if side:
+        candidate = alternative.get_compressed().astype("<u4", copy=False).tobytes()
+        side = STELLAR_SIZE.pack(len(side)) + side
+        if len(candidate) + len(side) < len(ranks_stream):
+            prefix = side + prefix
+            ranks_stream = candidate
+        else:
+            side = b""
     streams = (
         bz2.compress(dictionaries),
         bz2.compress(histograms),
         bz2.compress(bytes(data[:start]) + bytes(data[end:])),
-        encoder.get_compressed().astype("<u4", copy=False).tobytes(),
+        ranks_stream,
     )
-    return prefix + HEADER.pack(tile_height, tile_width, *map(len, streams)) + b"".join(streams)
+    payload = prefix + HEADER.pack(tile_height, tile_width, *map(len, streams)) + b"".join(streams)
+    return payload, bool(side)
 
 
-def decode(payload, skip_rows, *, rng=None, spatial=False):
+def decode(payload, skip_rows, *, rng=None, spatial=False, stellar=False):
     """Decode a range payload, or sample its rank distributions with a NumPy RNG."""
+    if stellar:
+        import sdss_stellar_model as stellar_model
+
+        side_end = STELLAR_SIZE.size + STELLAR_SIZE.unpack_from(payload)[0]
+        side, payload = payload[STELLAR_SIZE.size:side_end], payload[side_end:]
+        spatial = True
     if spatial:
         table = np.frombuffer(payload[:SPATIAL_TABLE_BYTES], dtype=np.int8)
         weights = np.exp2(table.reshape(spatial_model.TABLE_SHAPE).astype(np.float64) / 32)
@@ -98,7 +140,9 @@ def decode(payload, skip_rows, *, rng=None, spatial=False):
     if start > len(remainder):
         raise ValueError("Truncated FITS remainder")
     pixels = np.empty((height - skip_rows, width), dtype=">u4")
-    for tile in tiles(pixels, tile_height, tile_width):
+    regions = stellar_model.unpack(side, pixels.shape, (tile_height, tile_width)) if stellar else {}
+    tiles_wide = (width + tile_width - 1) // tile_width
+    for index, tile in enumerate(tiles(pixels, tile_height, tile_width)):
         size = TILE_SIZE.unpack_from(dictionaries, dictionary_offset)[0]
         dictionary_offset += TILE_SIZE.size
         if not 0 < size <= tile.size:
@@ -118,8 +162,11 @@ def decode(payload, skip_rows, *, rng=None, spatial=False):
         else:
             if spatial:
                 ranks = np.empty(tile.size, dtype=np.int32)
-                for group, distribution in spatial_model.groups(ranks, tile.shape, palette,
-                                                                 counts, weights):
+                region = regions.get(divmod(index, tiles_wide))
+                groups = (stellar_model.groups(ranks, tile.shape, palette, counts, weights, region)
+                          if region else spatial_model.groups(ranks, tile.shape, palette,
+                                                               counts, weights))
+                for group, distribution in groups:
                     if rng is None:
                         ranks[group] = decoder.decode(tile_model(distribution), group.size)
                     else:
@@ -135,13 +182,16 @@ def decode(payload, skip_rows, *, rng=None, spatial=False):
     return remainder[:start] + pixels.tobytes() + remainder[start:]
 
 
-def improve_entry(entry, *, spatial=False):
+def improve_entry(entry, *, spatial=False, stellar=False):
     name, original, reference_rows, baseline = entry
     uses_overlap = reference_rows is not None
     data = overlap_transform(original, reference_rows) if uses_overlap else original
     skip_rows = OVERLAP_ROWS if uses_overlap else 0
-    candidate = encode(data, skip_rows, *TILE_SHAPES[frame_key(name)[2]], spatial=spatial)
-    if candidate is not None and len(candidate) + 1 < len(baseline):
-        modes = SPATIAL_MODES if spatial else RANGE_MODES
-        return name, modes[uses_overlap] + candidate
-    return name, baseline
+    candidate, used_stellar = _encode(data, skip_rows, *TILE_SHAPES[frame_key(name)[2]],
+                                      spatial=spatial or stellar, stellar=stellar)
+    if candidate is None or len(candidate) + 1 >= len(baseline):
+        return name, baseline
+    modes = SPATIAL_MODES if spatial or stellar else RANGE_MODES
+    if used_stellar:
+        modes = STELLAR_MODES
+    return name, modes[uses_overlap] + candidate

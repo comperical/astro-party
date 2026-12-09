@@ -156,13 +156,17 @@ def enhancement_entries(archive):
             previous_rows = image(original)[-OVERLAP_ROWS:].copy()
 
 
-def enhance(baseline, output_archive, *, range_coding=False, spatial=False):
-    if range_coding or spatial:
-        from sdss_range_codec import RANGE_MODES, SPATIAL_MODES, improve_entry as improve_range_entry
+def enhance(baseline, output_archive, *, range_coding=False, spatial=False, stellar=False):
+    if range_coding or spatial or stellar:
+        from sdss_range_codec import (RANGE_MODES, SPATIAL_MODES, STELLAR_MODES,
+                                      improve_entry as improve_range_entry)
 
-        improve = partial(improve_range_entry, spatial=spatial)
-        modes = SPATIAL_MODES if spatial else RANGE_MODES
-        label = "spatial" if spatial else "range"
+        improve = partial(improve_range_entry, spatial=spatial, stellar=stellar)
+        label, modes = ("range", RANGE_MODES)
+        if stellar:
+            label, modes = ("stellar", STELLAR_MODES)
+        elif spatial:
+            label, modes = ("spatial", SPATIAL_MODES)
     else:
         improve = improve_entry
         modes = (b"P", b"Y")
@@ -228,45 +232,63 @@ def encode(source_dir, archive, *, use_overlap=True):
     return predicted
 
 
-def decode(archive):
+def decode(archive, members=None):
     """Yield pairs of original FITS filenames and reconstructed bytes."""
-    previous_key, previous_rows = None, None
+    previous_key, previous_rows, previous_counts, previous_data = None, None, None, None
     seen = set()
     with ZipFile(archive) as stored:
-        for entry in stored.infolist():
+        weights = None
+        if stored.comment:
+            from sdss_archive_weights import restore_entry, shared_weights
+
+            weights = shared_weights(stored)
+        entries = stored.infolist() if members is None else (stored.getinfo(name) for name in members)
+        for entry in entries:
             name = entry.filename
             key = frame_key(name)
             if name in seen:
                 raise ValueError(f"Duplicate frame: {name}")
             seen.add(name)
             payload = stored.read(entry)
+            if weights is not None:
+                payload = restore_entry(payload, weights)
             mode, compressed = payload[:1], payload[1:]
-            if mode not in (b"B", b"X", b"P", b"Y", b"R", b"S", b"T", b"U"):
+            if mode not in (b"B", b"X", b"P", b"Y", b"R", b"S", b"T", b"U", b"V", b"W", b"D", b"E"):
                 raise ValueError(f"Unknown frame encoding: {name}")
-            if mode in (b"P", b"Y"):
+            counts = None
+            if mode in (b"D", b"E"):
+                from sdss_detector_codec import decode_frame
+
+                if mode == b"E" and (previous_counts is None or previous_key != (*key[:3], key[3] - 1)):
+                    raise ValueError(f"Missing detector overlap reference for {name}")
+                data, counts = decode_frame(compressed, previous_counts if mode == b"E" else None, previous_data)
+            elif mode in (b"P", b"Y"):
                 data = palette_decode(compressed, OVERLAP_ROWS if mode == b"Y" else 0)
-            elif mode in (b"R", b"S", b"T", b"U"):
+            elif mode in (b"R", b"S", b"T", b"U", b"V", b"W"):
                 from sdss_range_codec import decode as decode_range
 
-                data = decode_range(compressed, OVERLAP_ROWS if mode in (b"S", b"U") else 0,
-                                    spatial=mode in (b"T", b"U"))
+                data = decode_range(compressed, OVERLAP_ROWS if mode in (b"S", b"U", b"W") else 0,
+                                    spatial=mode in (b"T", b"U"), stellar=mode in (b"V", b"W"))
             else:
                 data = bz2.decompress(compressed)
-            if mode in (b"X", b"Y", b"S", b"U"):
+            if mode in (b"X", b"Y", b"S", b"U", b"W"):
                 if previous_key != (*key[:3], key[3] - 1):
                     raise ValueError(f"Missing overlap reference for {name}")
                 data = overlap_transform(data, previous_rows)
             previous_key = key
             previous_rows = image(data)[-OVERLAP_ROWS:].copy()
+            previous_counts = counts
+            previous_data = data if counts is not None else None
             yield name, data
 
 
-def verify(archive, source_dir):
-    expected = {path.stem: path for path in source_dir.glob("frame-*.fits.bz2")}
+def verify(archive, source_dir, members=None):
+    expected = ({path.stem: path for path in source_dir.glob("frame-*.fits.bz2")} if members is None
+                else {name: source_dir / f"{name}.bz2" for name in members})
     if not expected:
         raise ValueError(f"No SDSS FITS frames in {source_dir}")
     count = len(expected)
-    for index, (name, data) in enumerate(decode(archive), start=1):
+    for index, (name, data) in enumerate(decode(archive, members), start=1):
         source = expected.pop(name, None)
         if source is None or data != bz2.decompress(source.read_bytes()):
             raise ValueError(f"Byte-for-byte verification failed for {name}")
